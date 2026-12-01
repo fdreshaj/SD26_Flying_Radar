@@ -285,8 +285,8 @@
     "meta": {
       "version": 5
     },
-    "net_colors": {},
-    "netclass_assignments": {},
+    "net_colors": null,
+    "netclass_assignments": null,
     "netclass_patterns": []
   },
   "pcbnew": {
@@ -430,7 +430,7 @@
         "uuid": "614cb34c-16bf-4948-a31d-763be58d1530"
       }
     ],
-    "used_designators": "#FLG3,#PWR1-31,#PWR53,C1-18,FB1-2,J1-14,R1-4,SW1-2,U1-2",
+    "used_designators": "U3-4,#FLG1-2,J14,R5-7,#PWR7,#PWR15-16,#PWR32-39,L1,C1-5",
     "variants": []
   },
   "sheets": [
