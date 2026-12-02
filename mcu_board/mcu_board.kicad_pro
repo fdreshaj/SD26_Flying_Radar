@@ -304,7 +304,7 @@
     "annotate_start_num": 0,
     "annotation": {
       "method": 0,
-      "sort_order": 0
+      "sort_order": 1
     },
     "bom_export_filename": "${PROJECTNAME}.csv",
     "bom_fmt_presets": [],
@@ -430,7 +430,7 @@
         "uuid": "614cb34c-16bf-4948-a31d-763be58d1530"
       }
     ],
-    "used_designators": "U3-4,#FLG1-2,J14,R5-7,#PWR7,#PWR15-16,#PWR32-39,L1,C1-5",
+    "used_designators": "#PWR38-39,R6-7",
     "variants": []
   },
   "sheets": [
