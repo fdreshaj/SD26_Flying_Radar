@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RX_ADAR board 3D</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Archivo:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: fab-house preview, technical and exact
+   IDEA: the board on a lit inspection bench, with its stackup card beside it
+   PICTURE: the full 3D board, orbitable, explodable into its four copper layers
+   COLOUR and TYPE: bench charcoal, copper #d98c4a accent, silk white; Archivo
+   LAYOUT: viewer fills the left, stackup card column on the right, stacks on phones */
+:root{color-scheme:light dark;--bg:light-dark(#e9e7e2,#121314);--ink:light-dark(#16171a,#ecebe8);--mut:light-dark(#5b5d62,#9a9b9f);--card:light-dark(#fff,#1b1c1e);--rule:light-dark(#d4d1ca,#2c2d30);--cu:#d98c4a;--fr:#b9a874}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+header{padding:20px max(3vw,16px) 8px;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px}
+h1{font:800 clamp(26px,3.4vw,40px)/1.05 Archivo,system-ui,sans-serif;font-stretch:112%;margin:0;text-wrap:balance}
+header p{margin:0;color:var(--mut)}
+main{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;padding:8px max(3vw,16px) 28px}
+.stage{position:relative;height:min(78vh,820px);min-height:420px;border-radius:10px;overflow:hidden;background:radial-gradient(120% 90% at 50% 30%,#3a3c40,#151618 70%)}
+.stage canvas{display:block;width:100%;height:100%}
+.load{position:absolute;inset:0;display:grid;place-items:center;color:#ddd;font-size:15px;pointer-events:none}
+.ctl{position:absolute;left:12px;right:12px;bottom:12px;display:flex;flex-wrap:wrap;gap:8px}
+button{font:600 14px Archivo,sans-serif;min-height:40px;padding:0 14px;border-radius:8px;border:1px solid #ffffff33;background:#00000080;color:#f2f2f2;cursor:pointer;backdrop-filter:blur(6px)}
+button[aria-pressed=true]{background:var(--cu);border-color:var(--cu);color:#1a1006}
+button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.hint{position:absolute;top:10px;left:12px;color:#ffffffa0;font-size:13px}
+aside{display:flex;flex-direction:column;gap:14px}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:16px}
+.card h2{font:800 17px Archivo,sans-serif;margin:0 0 10px}
+.stk{display:flex;flex-direction:column;gap:3px}
+.row{display:grid;grid-template-columns:20px minmax(0,1fr) auto;align-items:center;gap:8px;font-size:14px;padding:3px 4px;border-radius:6px;cursor:pointer;user-select:none}
+.row:hover{background:light-dark(#0000000a,#ffffff0d)}
+.row input{margin:0;width:16px;height:16px;accent-color:var(--cu)}
+.row .t{color:var(--mut);font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar{height:6px;border-radius:2px;margin:-1px 4px 2px 32px;max-width:calc(100% - 36px)}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:0;font-size:14px}
+dt{color:var(--mut)}dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
+.note{font-size:13px;color:var(--mut);margin:10px 0 0}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}.stage{height:62vh}}
+</style></head><body>
+<header><h1>RX_ADAR — 4-layer board, as it will come off the line</h1><p>Rendered from the KiCad 10 Gerber and drill set</p></header>
+<main>
+<section class="stage" id="stage"><div class="load" id="load">Loading layers… 0%</div>
+<div class="hint">Drag to orbit · scroll to zoom · right-drag to pan</div>
+<div class="ctl">
+<button id="bIso" aria-pressed="true">Angled</button><button id="bTop" aria-pressed="false">Top</button><button id="bBot" aria-pressed="false">Bottom</button>
+<button id="bExp" aria-pressed="false">Explode stackup</button>
+</div></section>
+<aside>
+<div class="card"><h2>Stackup</h2><div class="stk" id="stk"></div>
+<p class="note">Untick a layer to hide it. Thicknesses come from the job file; copper and dielectric bars are drawn to scale against each other.</p></div>
+<div class="card"><h2>Board</h2><dl>
+<dt>Outline</dt><dd>64.6 × 154.2 mm, R4 corners</dd>
+<dt>Thickness</dt><dd>1.542 mm</dd>
+<dt>Copper layers</dt><dd>4</dd>
+<dt>Mask / silk</dt><dd>Black / white</dd>
+<dt>Finish</dt><dd>Not specified</dd>
+<dt>Drill hits</dt><dd>675</dd>
+<dt>Vias (0.30 / 0.33 mm)</dt><dd>191 / 389</dd>
+<dt>Min track</dt><dd>0.20 mm</dd>
+<dt>Clearance (outer)</dt><dd>0.20 mm</dd>
+</dl><p class="note">Exposed copper is drawn as silver HASL since the finish is unset. Gerbers carry no component bodies, so this is the bare board.</p></div>
+</aside></main>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+const W=64.6,H=154.2,R=4,T=1.5418;
+const LAYERS=[
+ {id:'top',name:'Top mask + silk',tex:'top.png',t:0.0152,col:'#111',z:T/2+0.012,ez:42,flip:false},
+ {id:'fcu',name:'F.Cu (signal)',tex:'fcu.png',t:0.0432,col:'#d98c4a',z:T/2-0.02,ez:31},
+ {id:'pp1',name:'Prepreg FR4',t:0.1999,col:'#b9a874',slab:1,z:T/2-0.13,ez:21},
+ {id:'in1',name:'In1.Cu (plane)',tex:'in1.png',t:0.0173,col:'#d98c4a',z:T/2-0.25,ez:11},
+ {id:'core',name:'Core FR4',t:0.9906,col:'#b9a874',slab:1,z:0,ez:0},
+ {id:'in2',name:'In2.Cu (plane)',tex:'in1.png',t:0.0173,col:'#d98c4a',z:-T/2+0.25,ez:-11},
+ {id:'pp2',name:'Prepreg FR4',t:0.1999,col:'#b9a874',slab:1,z:-T/2+0.13,ez:-21},
+ {id:'bcu',name:'B.Cu (signal)',tex:'bcu.png',t:0.0432,col:'#d98c4a',z:-T/2+0.02,ez:-31},
+ {id:'bot',name:'Bottom mask + silk',tex:'bottom.png',t:0.0152,col:'#111',z:-T/2-0.012,ez:-42,flip:true}];
+const stage=document.getElementById('stage'),load=document.getElementById('load');
+const ren=new THREE.WebGLRenderer({antialias:true,alpha:true});
+ren.setPixelRatio(Math.min(devicePixelRatio,2));ren.outputEncoding=THREE.sRGBEncoding;
+stage.prepend(ren.domElement);
+const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(35,1,1,3000);cam.up.set(0,0,1);
+const ctl=new THREE.OrbitControls(cam,ren.domElement);ctl.enableDamping=true;
+scene.add(new THREE.HemisphereLight(0xffffff,0x8a8a92,0.8));
+const key=new THREE.DirectionalLight(0xffffff,0.9);key.position.set(-60,-80,160);scene.add(key);
+const rim=new THREE.DirectionalLight(0xffeedd,0.6);rim.position.set(90,120,-120);scene.add(rim);
+function outline(){const s=new THREE.Shape(),x=W/2,y=H/2;
+ s.moveTo(-x+R,-y);s.lineTo(x-R,-y);s.absarc(x-R,-y+R,R,-Math.PI/2,0);s.lineTo(x,y-R);s.absarc(x-R,y-R,R,0,Math.PI/2);
+ s.lineTo(-x+R,y);s.absarc(-x+R,y-R,R,Math.PI/2,Math.PI);s.lineTo(-x,-y+R);s.absarc(-x+R,-y+R,R,Math.PI,1.5*Math.PI);return s}
+const mgr=new THREE.LoadingManager();
+mgr.onProgress=(u,i,n)=>{load.textContent='Loading layers… '+Math.round(i/n*100)+'%'};
+mgr.onLoad=()=>{load.remove()};
+const tl=new THREE.TextureLoader(mgr),texCache={};
+function tex(f){if(texCache[f])return texCache[f];const t=tl.load(f);t.encoding=THREE.sRGBEncoding;t.anisotropy=ren.capabilities.getMaxAnisotropy();
+ t.repeat.set(1/W,1/H);t.offset.set(.5,.5);return texCache[f]=t}
+const board=new THREE.Group();scene.add(board);
+fetch('drills.json').then(r=>r.json()).then(drills=>{
+ const big=drills.filter(d=>d[2]>=0.85);
+ const holed=()=>{const s=outline();for(const d of big){const p=new THREE.Path();p.absarc(d[0],d[1],d[2]/2,0,Math.PI*2,true);s.holes.push(p)}return s};
+ const solidShape=holed();
+ const core=new THREE.Mesh(new THREE.ExtrudeGeometry(solidShape,{depth:T-0.03,bevelEnabled:false,curveSegments:24}),
+  [new THREE.MeshStandardMaterial({color:0x1a1a16,roughness:.9}),new THREE.MeshStandardMaterial({color:0xb9a874,roughness:.75})]);
+ core.position.z=-(T-0.03)/2;board.add(core);
+ const plating=new THREE.MeshStandardMaterial({color:0xd8dbde,metalness:.9,roughness:.3,side:THREE.DoubleSide});
+ const tubes=new THREE.Group();
+ for(const d of big){if(!d[3])continue;const c=new THREE.Mesh(new THREE.CylinderGeometry(d[2]/2,d[2]/2,T,20,1,true),plating);
+  c.rotation.x=Math.PI/2;c.position.set(d[0],d[1],0);tubes.add(c)}
+ board.add(tubes);
+ const capGeo=new THREE.ShapeGeometry(holed(),24),flatGeo=new THREE.ShapeGeometry(outline(),24);
+ const meshes={};
+ for(const L of LAYERS){let m;
+  if(L.slab){m=new THREE.Mesh(new THREE.ExtrudeGeometry(holed(),{depth:Math.max(L.t,.2)*2,bevelEnabled:false,curveSegments:16}),
+    new THREE.MeshStandardMaterial({color:0xc8b77e,transparent:true,opacity:.35,roughness:.8,depthWrite:false}));m.geometry.translate(0,0,-Math.max(L.t,.2))}
+  else if(L.flip!==undefined){m=new THREE.Mesh(capGeo,new THREE.MeshStandardMaterial({map:tex(L.tex),transparent:true,alphaTest:.5,roughness:.45,metalness:.15}));
+    if(L.flip)m.rotation.y=Math.PI}
+  else m=new THREE.Mesh(flatGeo,new THREE.MeshStandardMaterial({map:tex(L.tex),transparent:true,alphaTest:.5,roughness:.35,metalness:.6,side:THREE.DoubleSide}));
+  m.userData=L;L.on=true;meshes[L.id]=m;board.add(m)}
+ let e=0,goal=0;
+ const btnE=document.getElementById('bExp');
+ btnE.onclick=()=>{goal=goal?0:1;btnE.setAttribute('aria-pressed',goal?'true':'false');btnE.textContent=goal?'Collapse stackup':'Explode stackup'};
+ const stk=document.getElementById('stk');
+ stk.innerHTML=LAYERS.map(L=>`<label class="row"><input type="checkbox" checked data-id="${L.id}"><span>${L.name}</span><span class="t">${L.t.toFixed(3)} mm</span></label><div class="bar" style="background:${L.col};width:${Math.max(4,L.t/0.9906*100)}%;${L.col=='#111'?'outline:1px solid #888':''}"></div>`).join('');
+ stk.addEventListener('change',ev=>{const L=LAYERS.find(l=>l.id===ev.target.dataset.id);L.on=ev.target.checked;if(!goal&&!L.on&&!L.slab)goal=1,btnE.setAttribute('aria-pressed','true'),btnE.textContent='Collapse stackup'});
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ let last=performance.now();
+ function tick(now){const dt=Math.min(.1,((now||last)-last)/1000);last=now||last;
+  e+=reduce?(goal-e):(goal-e)*(1-Math.exp(-dt*6));if(Math.abs(goal-e)<2e-3)e=goal;
+  const asm=e<0.01;core.visible=asm&&LAYERS[4].on;tubes.visible=asm;
+  for(const L of LAYERS){const m=meshes[L.id];m.position.z=L.z*(1-e)+L.ez*e+(L.slab?0:0);
+   m.visible=L.on&&(L.flip!==undefined||!asm);if(L.slab)m.material.opacity=.35*e}
+  ctl.update();ren.render(scene,cam);requestAnimationFrame(tick)}
+ requestAnimationFrame(tick);
+});
+const views={bIso:[[95,-150,125],[0,0,1]],bTop:[[0,0,265],[0,1,0]],bBot:[[0,0,-265],[0,1,0]]};
+function setView(id){const[v,u]=views[id];cam.position.set(...v);cam.up.set(...u);ctl.target.set(0,0,0);cam.lookAt(0,0,0);ctl.update();
+ for(const b of Object.keys(views))document.getElementById(b).setAttribute('aria-pressed',b===id?'true':'false')}
+for(const b of Object.keys(views))document.getElementById(b).onclick=()=>setView(b);
+setView('bIso');
+function size(){const w=stage.clientWidth,h=stage.clientHeight;ren.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+const ro=new ResizeObserver(size);ro.observe(stage);size();
+}
+</script></body></html>
