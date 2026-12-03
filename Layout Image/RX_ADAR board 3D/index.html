@@ -36,6 +36,7 @@ aside{display:flex;flex-direction:column;gap:14px}
 .bar{height:6px;border-radius:2px;margin:-1px 4px 2px 32px;max-width:calc(100% - 36px)}
 dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:0;font-size:14px}
 dt{color:var(--mut)}dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
+.lg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px;font-size:14px}.lg span::before{content:'';display:inline-block;width:14px;height:10px;border-radius:2px;background:var(--c);margin-right:8px;vertical-align:-1px}
 .note{font-size:13px;color:var(--mut);margin:10px 0 0}
 @media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}.stage{height:62vh}}
 </style></head><body>
@@ -45,22 +46,23 @@ dt{color:var(--mut)}dd{margin:0;text-align:right;font-variant-numeric:tabular-nu
 <div class="hint">Drag to orbit · scroll to zoom · right-drag to pan</div>
 <div class="ctl">
 <button id="bIso" aria-pressed="true">Angled</button><button id="bTop" aria-pressed="false">Top</button><button id="bBot" aria-pressed="false">Bottom</button>
-<button id="bExp" aria-pressed="false">Explode stackup</button>
+<button id="bExp" aria-pressed="false">Explode stackup</button><button id="bTm" aria-pressed="false">Trace map</button>
 </div></section>
 <aside>
 <div class="card"><h2>Stackup</h2><div class="stk" id="stk"></div>
 <p class="note">Untick a layer to hide it. Thicknesses come from the job file; copper and dielectric bars are drawn to scale against each other.</p></div>
+<div class="card" id="leg"><h2>Trace map</h2><div class="lg"><span style="--c:#ff4040">RF in/out</span><span style="--c:#ffb020">IF out</span><span style="--c:#38b2ff">SPI and control</span><span style="--c:#5fd35f">Power rails</span><span style="--c:#d0d0d0">Other nets</span><span style="--c:#5b4a36">Ground pour</span></div><p class="note">Turn on <b>Trace map</b> to strip the mask and colour copper by net, taken from the net names in the Gerbers. Dark outlines are clearance gaps in the pour.</p></div>
 <div class="card"><h2>Board</h2><dl>
 <dt>Outline</dt><dd>64.6 × 154.2 mm, R4 corners</dd>
 <dt>Thickness</dt><dd>1.542 mm</dd>
 <dt>Copper layers</dt><dd>4</dd>
-<dt>Mask / silk</dt><dd>Black / white</dd>
-<dt>Finish</dt><dd>Not specified</dd>
+<dt>Fab</dt><dd>OSH Park 4-layer</dd><dt>Mask / silk</dt><dd>Purple / white</dd>
+<dt>Finish</dt><dd>ENIG (gold)</dd><dt>Dielectric</dt><dd>FR408HR, Dk 3.61</dd>
 <dt>Drill hits</dt><dd>675</dd>
 <dt>Vias (0.30 / 0.33 mm)</dt><dd>191 / 389</dd>
 <dt>Min track</dt><dd>0.20 mm</dd>
 <dt>Clearance (outer)</dt><dd>0.20 mm</dd>
-</dl><p class="note">Exposed copper is drawn as silver HASL since the finish is unset. Gerbers carry no component bodies, so this is the bare board.</p></div>
+</dl><p class="note">Shown in OSH Park's standard purple mask with ENIG pads. Gerbers carry no component bodies, so this is the bare board.</p></div>
 </aside></main>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
@@ -68,7 +70,7 @@ dt{color:var(--mut)}dd{margin:0;text-align:right;font-variant-numeric:tabular-nu
 {
 const W=64.6,H=154.2,R=4,T=1.5418;
 const LAYERS=[
- {id:'top',name:'Top mask + silk',tex:'top.png',t:0.0152,col:'#111',z:T/2+0.012,ez:42,flip:false},
+ {id:'top',name:'Top mask + silk',tex:'top.png',t:0.0152,col:'#4a1f7a',z:T/2+0.012,ez:42,flip:false},
  {id:'fcu',name:'F.Cu (signal)',tex:'fcu.png',t:0.0432,col:'#d98c4a',z:T/2-0.02,ez:31},
  {id:'pp1',name:'Prepreg FR4',t:0.1999,col:'#b9a874',slab:1,z:T/2-0.13,ez:21},
  {id:'in1',name:'In1.Cu (plane)',tex:'in1.png',t:0.0173,col:'#d98c4a',z:T/2-0.25,ez:11},
@@ -76,7 +78,7 @@ const LAYERS=[
  {id:'in2',name:'In2.Cu (plane)',tex:'in1.png',t:0.0173,col:'#d98c4a',z:-T/2+0.25,ez:-11},
  {id:'pp2',name:'Prepreg FR4',t:0.1999,col:'#b9a874',slab:1,z:-T/2+0.13,ez:-21},
  {id:'bcu',name:'B.Cu (signal)',tex:'bcu.png',t:0.0432,col:'#d98c4a',z:-T/2+0.02,ez:-31},
- {id:'bot',name:'Bottom mask + silk',tex:'bottom.png',t:0.0152,col:'#111',z:-T/2-0.012,ez:-42,flip:true}];
+ {id:'bot',name:'Bottom mask + silk',tex:'bottom.png',t:0.0152,col:'#4a1f7a',z:-T/2-0.012,ez:-42,flip:true}];
 const stage=document.getElementById('stage'),load=document.getElementById('load');
 const ren=new THREE.WebGLRenderer({antialias:true,alpha:true});
 ren.setPixelRatio(Math.min(devicePixelRatio,2));ren.outputEncoding=THREE.sRGBEncoding;
@@ -103,7 +105,7 @@ fetch('drills.json').then(r=>r.json()).then(drills=>{
  const core=new THREE.Mesh(new THREE.ExtrudeGeometry(solidShape,{depth:T-0.03,bevelEnabled:false,curveSegments:24}),
   [new THREE.MeshStandardMaterial({color:0x1a1a16,roughness:.9}),new THREE.MeshStandardMaterial({color:0xb9a874,roughness:.75})]);
  core.position.z=-(T-0.03)/2;board.add(core);
- const plating=new THREE.MeshStandardMaterial({color:0xd8dbde,metalness:.9,roughness:.3,side:THREE.DoubleSide});
+ const plating=new THREE.MeshStandardMaterial({color:0xd8b65a,metalness:.9,roughness:.3,side:THREE.DoubleSide});
  const tubes=new THREE.Group();
  for(const d of big){if(!d[3])continue;const c=new THREE.Mesh(new THREE.CylinderGeometry(d[2]/2,d[2]/2,T,20,1,true),plating);
   c.rotation.x=Math.PI/2;c.position.set(d[0],d[1],0);tubes.add(c)}
@@ -120,8 +122,11 @@ fetch('drills.json').then(r=>r.json()).then(drills=>{
  let e=0,goal=0;
  const btnE=document.getElementById('bExp');
  btnE.onclick=()=>{goal=goal?0:1;btnE.setAttribute('aria-pressed',goal?'true':'false');btnE.textContent=goal?'Collapse stackup':'Explode stackup'};
+ const caps=[meshes.top,meshes.bot],norm=caps.map(m=>m.material.map),tm=[tex('tm_top.png'),tex('tm_bottom.png')];let tmOn=false;
+ const btnT=document.getElementById('bTm');
+ btnT.onclick=()=>{tmOn=!tmOn;btnT.setAttribute('aria-pressed',tmOn?'true':'false');caps.forEach((m,i)=>{m.material.map=tmOn?tm[i]:norm[i];m.material.metalness=tmOn?0:.15;m.material.roughness=tmOn?.7:.45;m.material.needsUpdate=true})};
  const stk=document.getElementById('stk');
- stk.innerHTML=LAYERS.map(L=>`<label class="row"><input type="checkbox" checked data-id="${L.id}"><span>${L.name}</span><span class="t">${L.t.toFixed(3)} mm</span></label><div class="bar" style="background:${L.col};width:${Math.max(4,L.t/0.9906*100)}%;${L.col=='#111'?'outline:1px solid #888':''}"></div>`).join('');
+ stk.innerHTML=LAYERS.map(L=>`<label class="row"><input type="checkbox" checked data-id="${L.id}"><span>${L.name}</span><span class="t">${L.t.toFixed(3)} mm</span></label><div class="bar" style="background:${L.col};width:${Math.max(4,L.t/0.9906*100)}%;${L.col=='#4a1f7a'?'outline:1px solid #888':''}"></div>`).join('');
  stk.addEventListener('change',ev=>{const L=LAYERS.find(l=>l.id===ev.target.dataset.id);L.on=ev.target.checked;if(!goal&&!L.on&&!L.slab)goal=1,btnE.setAttribute('aria-pressed','true'),btnE.textContent='Collapse stackup'});
  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
  let last=performance.now();
