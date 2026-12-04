@@ -430,7 +430,7 @@
         "uuid": "614cb34c-16bf-4948-a31d-763be58d1530"
       }
     ],
-    "used_designators": "RN1-2",
+    "used_designators": "",
     "variants": []
   },
   "sheets": [
@@ -449,6 +449,10 @@
     [
       "fd10d06f-d446-4e5b-ad41-194d9d184969",
       "power_management"
+    ],
+    [
+      "e81fddcb-b815-48d4-bf1c-3d5973dd1d08",
+      "if_frontend"
     ]
   ],
   "text_variables": {},

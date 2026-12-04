@@ -4441,7 +4441,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "84.5k"
+		(property "Value" "56.2k"
 			(at 120.65 176.5299 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4485,7 +4485,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0402FR-0784K5L"
+		(property "MPN" "RC0402FR-0756K2L"
 			(at 118.11 175.26 0)
 			(hide yes)
 			(show_name no)
@@ -5546,7 +5546,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "2.7n"
+		(property "Value" "3.9n"
 			(at 121.92 165.0999 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5590,7 +5590,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM1555C1H272JE01D"
+		(property "MPN" "GRM1555C1H392JA01D"
 			(at 118.11 163.83 0)
 			(hide yes)
 			(show_name no)
@@ -7215,7 +7215,7 @@
 		)
 	)
 	(symbol
-		(lib_id "power:+3V3")
+		(lib_id "power:+5V")
 		(at 22.86 133.35 0)
 		(unit 1)
 		(body_style 1)
@@ -7237,7 +7237,7 @@
 				)
 			)
 		)
-		(property "Value" "+3V3"
+		(property "Value" "+5V"
 			(at 22.86 128.27 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7269,7 +7269,7 @@
 				)
 			)
 		)
-		(property "Description" "Power symbol creates a global label with name \"+3V3\""
+		(property "Description" "Power symbol creates a global label with name \"+5V\""
 			(at 22.86 133.35 0)
 			(hide yes)
 			(show_name no)

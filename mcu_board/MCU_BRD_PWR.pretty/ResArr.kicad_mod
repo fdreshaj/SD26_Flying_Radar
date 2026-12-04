@@ -1,0 +1,138 @@
+(footprint "ResArr"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(property "Reference" "REF**"
+		(at 0 3.048 0)
+		(unlocked yes)
+		(layer "F.SilkS")
+		(uuid "7070d994-6f97-4a4b-a7d0-6c9bbf271801")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.1)
+			)
+		)
+	)
+	(property "Value" "ResArr"
+		(at 0 4.548 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(uuid "60abbea9-3e1e-4c6e-bf4f-a3ef08ec5426")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "6e8d4be6-d625-4537-bf3c-20e3f1541f23")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "a0e9cbdc-406f-464e-a529-918e3e947e5a")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_rect
+		(start -1.84912 -1.5494)
+		(end 1.84912 1.5494)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "9195c00a-ff58-4254-9fbb-b11c01e080b2")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 6.048 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(uuid "2ab5df47-58f0-4136-8d0d-7cdd4c1d47fb")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(pad "1" smd rect
+		(at 1.19888 -0.8509)
+		(size 0.44958 0.89916)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(solder_mask_margin 0.0508)
+		(uuid "4bdaa293-20b9-44a0-acd1-8593ba51c7d8")
+	)
+	(pad "2" smd rect
+		(at 0.39878 -0.8509)
+		(size 0.44958 0.89916)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(solder_mask_margin 0.0508)
+		(uuid "c22c7780-3741-4ce0-8975-b3e4c9b941d0")
+	)
+	(pad "3" smd rect
+		(at -0.39878 -0.8509)
+		(size 0.44958 0.89916)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(solder_mask_margin 0.0508)
+		(uuid "58231b36-281c-4c70-8879-35143e99e9c7")
+	)
+	(pad "4" smd rect
+		(at -1.19888 -0.8509)
+		(size 0.44958 0.89916)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(solder_mask_margin 0.0508)
+		(uuid "ff5dba7a-9fd9-4440-946e-1c12bddbf9d6")
+	)
+	(pad "5" smd rect
+		(at -1.19888 0.8509)
+		(size 0.44958 0.89916)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(solder_mask_margin 0.0508)
+		(uuid "4b89db67-f6b9-41ca-94ee-87652c14cbff")
+	)
+	(pad "6" smd rect
+		(at -0.39878 0.8509)
+		(size 0.44958 0.89916)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(solder_mask_margin 0.0508)
+		(uuid "862315d0-6bd8-4bcf-acb4-520aaa042d5f")
+	)
+	(pad "7" smd rect
+		(at 0.39878 0.8509)
+		(size 0.44958 0.89916)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(solder_mask_margin 0.0508)
+		(uuid "8795e85a-b90e-4f8c-a732-cbfa6659112f")
+	)
+	(pad "8" smd rect
+		(at 1.19888 0.8509)
+		(size 0.44958 0.89916)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(solder_mask_margin 0.0508)
+		(uuid "dc129293-04d4-4719-bda9-126a89805b30")
+	)
+	(embedded_fonts no)
+)
