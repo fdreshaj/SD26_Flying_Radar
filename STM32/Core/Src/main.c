@@ -22,6 +22,7 @@
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 #include "dac_sweep.h"
+#include "adar.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -77,6 +78,9 @@ static uint32_t adc34_buf[ADC_BUF_FRAMES];   /* ADC3 = IF3, ADC4 = IF4 */
  * (n % 10) * ADC_HALF_FRAMES ... + ADC_HALF_FRAMES - 1 of sweep n / 10. */
 static volatile uint32_t adc12_blocks;
 static volatile uint32_t adc34_blocks;
+
+/* Result of the ADAR SPI setup; on failure adar_last_fault holds the details. */
+static volatile ADAR_Status adar_status;
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -567,17 +571,17 @@ static void MX_SPI2_Init(void)
   hspi2.Instance = SPI2;
   hspi2.Init.Mode = SPI_MODE_MASTER;
   hspi2.Init.Direction = SPI_DIRECTION_2LINES;
-  hspi2.Init.DataSize = SPI_DATASIZE_4BIT;
+  hspi2.Init.DataSize = SPI_DATASIZE_8BIT;
   hspi2.Init.CLKPolarity = SPI_POLARITY_LOW;
   hspi2.Init.CLKPhase = SPI_PHASE_1EDGE;
   hspi2.Init.NSS = SPI_NSS_SOFT;
-  hspi2.Init.BaudRatePrescaler = SPI_BAUDRATEPRESCALER_8;
+  hspi2.Init.BaudRatePrescaler = SPI_BAUDRATEPRESCALER_32;
   hspi2.Init.FirstBit = SPI_FIRSTBIT_MSB;
   hspi2.Init.TIMode = SPI_TIMODE_DISABLE;
   hspi2.Init.CRCCalculation = SPI_CRCCALCULATION_DISABLE;
   hspi2.Init.CRCPolynomial = 7;
   hspi2.Init.CRCLength = SPI_CRC_LENGTH_DATASIZE;
-  hspi2.Init.NSSPMode = SPI_NSS_PULSE_ENABLE;
+  hspi2.Init.NSSPMode = SPI_NSS_PULSE_DISABLE;
   if (HAL_SPI_Init(&hspi2) != HAL_OK)
   {
     Error_Handler();
@@ -607,17 +611,17 @@ static void MX_SPI3_Init(void)
   hspi3.Instance = SPI3;
   hspi3.Init.Mode = SPI_MODE_MASTER;
   hspi3.Init.Direction = SPI_DIRECTION_2LINES;
-  hspi3.Init.DataSize = SPI_DATASIZE_4BIT;
+  hspi3.Init.DataSize = SPI_DATASIZE_8BIT;
   hspi3.Init.CLKPolarity = SPI_POLARITY_LOW;
   hspi3.Init.CLKPhase = SPI_PHASE_1EDGE;
   hspi3.Init.NSS = SPI_NSS_SOFT;
-  hspi3.Init.BaudRatePrescaler = SPI_BAUDRATEPRESCALER_8;
+  hspi3.Init.BaudRatePrescaler = SPI_BAUDRATEPRESCALER_32;
   hspi3.Init.FirstBit = SPI_FIRSTBIT_MSB;
   hspi3.Init.TIMode = SPI_TIMODE_DISABLE;
   hspi3.Init.CRCCalculation = SPI_CRCCALCULATION_DISABLE;
   hspi3.Init.CRCPolynomial = 7;
   hspi3.Init.CRCLength = SPI_CRC_LENGTH_DATASIZE;
-  hspi3.Init.NSSPMode = SPI_NSS_PULSE_ENABLE;
+  hspi3.Init.NSSPMode = SPI_NSS_PULSE_DISABLE;
   if (HAL_SPI_Init(&hspi3) != HAL_OK)
   {
     Error_Handler();
@@ -920,13 +924,20 @@ static void Seq_Pulse(GPIO_TypeDef *port, uint16_t pins)
   * @brief  Bring up the sweep, the ADAR sequencers and the ADCs, then start
   *         TIM3 so the DAC, TIM8 and all four ADCs begin on the same tick.
   *
-  * TODO: the ADAR2001/ADAR2004 SPI register setup (sequencer states, loop
-  * depths, latch enable) is not written yet. It must run before this.
+  * On an ADAR failure this stops in Error_Handler(): check adar_status and
+  * adar_last_fault in the debugger.
   */
 static void Radar_Start(void)
 {
-  /* 1. Sweep table in RAM. */
+  /* 1. Sweep table in RAM, then program the ADAR modes, states and
+   *    sequencer setup over SPI (verified by read-back). */
   DAC_Sweep_BuildTable();
+
+  adar_status = ADAR_Init();
+  if (adar_status != ADAR_OK)
+  {
+    Error_Handler();
+  }
 
   /* 2. Reset every ADAR sequencer to Mode 0. */
   Seq_Pulse(RxRST_GPIO_Port, RxRST_Pin);
@@ -938,6 +949,13 @@ static void Radar_Start(void)
    *    Rx and Tx use a single state, so RxADV/TxADV are not pulsed again. */
   Seq_Pulse(RxADV_GPIO_Port, RxADV_Pin);
   Seq_Pulse(TxADV_GPIO_Port, TxADV_Pin);
+
+  /* Confirm over SPI: Rx/Tx in state 1, both multipliers still in state 0. */
+  adar_status = ADAR_CheckStartState();
+  if (adar_status != ADAR_OK)
+  {
+    Error_Handler();
+  }
 
   /* 4. ADC calibration (differential inputs), then arm both dual-mode pairs.
    *    The ADCs are triggered by TIM3 TRGO, so nothing converts yet. */
