@@ -17,14 +17,14 @@ header{padding:20px max(3vw,16px) 8px;display:flex;flex-wrap:wrap;align-items:ba
 h1{font:800 clamp(26px,3.4vw,40px)/1.05 Archivo,system-ui,sans-serif;font-stretch:112%;margin:0;text-wrap:balance}
 header p{margin:0;color:var(--mut)}
 main{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;padding:8px max(3vw,16px) 28px}
-.stage{position:relative;height:min(78vh,820px);min-height:420px;border-radius:10px;overflow:hidden;background:radial-gradient(120% 90% at 50% 30%,#3a3c40,#151618 70%)}
+.stage{position:relative;height:min(78vh,820px);min-height:420px;border-radius:10px;overflow:hidden;background:#fff;border:1px solid var(--rule)}
 .stage canvas{display:block;width:100%;height:100%}
-.load{position:absolute;inset:0;display:grid;place-items:center;color:#ddd;font-size:15px;pointer-events:none}
+.load{position:absolute;inset:0;display:grid;place-items:center;color:#555;font-size:15px;pointer-events:none}
 .ctl{position:absolute;left:12px;right:12px;bottom:12px;display:flex;flex-wrap:wrap;gap:8px}
-button{font:600 14px Archivo,sans-serif;min-height:40px;padding:0 14px;border-radius:8px;border:1px solid #ffffff33;background:#00000080;color:#f2f2f2;cursor:pointer;backdrop-filter:blur(6px)}
+button{font:600 14px Archivo,sans-serif;min-height:40px;padding:0 14px;border-radius:8px;border:1px solid #2a2b2f;background:#2a2b2f;color:#f2f2f2;cursor:pointer}
 button[aria-pressed=true]{background:var(--cu);border-color:var(--cu);color:#1a1006}
-button:focus-visible{outline:2px solid #fff;outline-offset:2px}
-.hint{position:absolute;top:10px;left:12px;color:#ffffffa0;font-size:13px}
+button:focus-visible{outline:2px solid #d98c4a;outline-offset:2px}
+.hint{position:absolute;top:10px;left:12px;color:#6b6d72;font-size:13px}
 aside{display:flex;flex-direction:column;gap:14px}
 .card{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:16px}
 .card h2{font:800 17px Archivo,sans-serif;margin:0 0 10px}
@@ -40,13 +40,13 @@ dt{color:var(--mut)}dd{margin:0;text-align:right;font-variant-numeric:tabular-nu
 .note{font-size:13px;color:var(--mut);margin:10px 0 0}
 @media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}.stage{height:62vh}}
 </style></head><body>
-<header><h1>TX_ADAR — 4-layer board, as it will come off the line</h1><p>Rendered from the KiCad 10 Gerber and drill set</p></header>
+<header><h1>TX_ADAR — 4-layer board, assembled</h1><p>Rendered from the KiCad 10 Gerber and drill set</p></header>
 <main>
 <section class="stage" id="stage"><div class="load" id="load">Loading layers… 0%</div>
 <div class="hint">Drag to orbit · scroll to zoom · right-drag to pan</div>
 <div class="ctl">
 <button id="bIso" aria-pressed="true">Angled</button><button id="bTop" aria-pressed="false">Top</button><button id="bBot" aria-pressed="false">Bottom</button>
-<button id="bExp" aria-pressed="false">Explode stackup</button><button id="bTm" aria-pressed="false">Trace map</button>
+<button id="bExp" aria-pressed="false">Explode stackup</button><button id="bTm" aria-pressed="false">Trace map</button><button id="bParts" aria-pressed="true">Parts</button>
 </div></section>
 <aside>
 <div class="card"><h2>Stackup</h2><div class="stk" id="stk"></div>
@@ -62,10 +62,11 @@ dt{color:var(--mut)}dd{margin:0;text-align:right;font-variant-numeric:tabular-nu
 <dt>Vias (0.30 / 0.33 mm)</dt><dd>134 / 428</dd>
 <dt>Min track</dt><dd>0.133 mm</dd>
 <dt>Clearance (outer)</dt><dd>0.20 mm</dd>
-</dl><p class="note">Shown in OSH Park's standard purple mask with ENIG pads. Gerbers carry no component bodies, so this is the bare board.</p></div>
+</dl><p class="note">Shown in OSH Park's standard purple mask with ENIG pads. Parts are placed from the pin attributes in the Gerbers and drawn as generic bodies (SMA, RJ45, toggle, terminal block, QFN, SOT, 0805), not manufacturer models.</p></div>
 </aside></main>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/environments/RoomEnvironment.js"></script>
 <script>
 {
 const W=65,H=153.6,R=4,T=1.5418;
@@ -81,13 +82,15 @@ const LAYERS=[
  {id:'bot',name:'Bottom mask + silk',tex:'bottom.png',t:0.0152,col:'#4a1f7a',z:-T/2-0.012,ez:-42,flip:true}];
 const stage=document.getElementById('stage'),load=document.getElementById('load');
 const ren=new THREE.WebGLRenderer({antialias:true,alpha:true});
-ren.setPixelRatio(Math.min(devicePixelRatio,2));ren.outputEncoding=THREE.sRGBEncoding;
+ren.setPixelRatio(Math.min(devicePixelRatio,2));ren.outputEncoding=THREE.sRGBEncoding;ren.shadowMap.enabled=true;ren.toneMapping=THREE.ACESFilmicToneMapping;ren.toneMappingExposure=0.95;ren.shadowMap.type=THREE.PCFSoftShadowMap;
 stage.prepend(ren.domElement);
 const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(35,1,1,3000);cam.up.set(0,0,1);
 const ctl=new THREE.OrbitControls(cam,ren.domElement);ctl.enableDamping=true;
-scene.add(new THREE.HemisphereLight(0xffffff,0x8a8a92,0.8));
-const key=new THREE.DirectionalLight(0xffffff,0.9);key.position.set(-60,-80,160);scene.add(key);
-const rim=new THREE.DirectionalLight(0xffeedd,0.6);rim.position.set(90,120,-120);scene.add(rim);
+{const pm=new THREE.PMREMGenerator(ren);scene.environment=pm.fromScene(new THREE.RoomEnvironment(),0.04).texture}
+scene.add(new THREE.HemisphereLight(0xffffff,0x8a8a92,0.3));
+const key=new THREE.DirectionalLight(0xffffff,0.75);key.position.set(-60,-80,160);scene.add(key);
+const rim=new THREE.DirectionalLight(0xffeedd,0.35);rim.position.set(90,120,-120);scene.add(rim);{const f=new THREE.DirectionalLight(0xffffff,0.55);f.position.set(-40,-60,-200);scene.add(f)}
+key.castShadow=true;key.shadow.mapSize.set(2048,2048);Object.assign(key.shadow.camera,{left:-110,right:110,top:110,bottom:-110,near:10,far:500});key.shadow.bias=-0.0004;key.shadow.normalBias=.05;
 function outline(){const s=new THREE.Shape(),x=W/2,y=H/2;
  s.moveTo(-x+R,-y);s.lineTo(x-R,-y);s.absarc(x-R,-y+R,R,-Math.PI/2,0);s.lineTo(x,y-R);s.absarc(x-R,y-R,R,0,Math.PI/2);
  s.lineTo(-x+R,y);s.absarc(-x+R,y-R,R,Math.PI/2,Math.PI);s.lineTo(-x,-y+R);s.absarc(-x+R,-y+R,R,Math.PI,1.5*Math.PI);return s}
@@ -119,6 +122,46 @@ fetch('drills.json').then(r=>r.json()).then(drills=>{
     if(L.flip)m.rotation.y=Math.PI}
   else m=new THREE.Mesh(flatGeo,new THREE.MeshStandardMaterial({map:tex(L.tex),transparent:true,alphaTest:.5,roughness:.35,metalness:.6,side:THREE.DoubleSide}));
   m.userData=L;L.on=true;meshes[L.id]=m;board.add(m)}
+ const partsG=new THREE.Group();board.add(partsG);let partsOn=true;
+ const mat=(c,m=0,r=.5)=>new THREE.MeshStandardMaterial({color:c,metalness:m,roughness:r,envMapIntensity:m?1:.35});
+ const M={gold:mat(0xe2b64c,1,.28),chrome:mat(0xe9ebee,1,.15),nickel:mat(0xc7cacf,1,.32),black:mat(0x1c1c1f,0,.55),ptfe:mat(0xf5f3ec,0,.6),
+  red:mat(0xa3121a,0,.4),green:mat(0x2e9b4b,0,.55),tan:mat(0xb99a6a,0,.6),nylon:mat(0xf3f1ea,0,.45),dark:mat(0x0b0b0c,0,.9),
+  ledG:mat(0x7cff7c,0,.3),ledY:mat(0xffd23c,0,.3),grey:mat(0x6a6c70,0,.6)};M.steel=mat(0xd3d6da,1,.22);
+ const box=(w,d,h,m,x=0,y=0,z=0)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(w,d,h),m);o.position.set(x,y,z+h/2);return o};
+ const cyl=(r,h,m,x=0,y=0,z=0,seg=28,r2)=>{const o=new THREE.Mesh(new THREE.CylinderGeometry(r,r2??r,h,seg),m);o.rotation.x=Math.PI/2;o.position.set(x,y,z+h/2);return o};
+ const B={
+  sma(p){const g=new THREE.Group(),S=M.steel;g.add(box(6.35,6.35,1.8,S),cyl(4.62,2.2,S,0,0,1.8,6),cyl(3.15,6.3,S,0,0,4.0));
+   for(let k=0;k<9;k++)g.add(cyl(3.24,.22,S,0,0,4.7+k*.6));
+   g.add(cyl(1.46,.06,M.dark,0,0,10.3),cyl(.635,.12,M.gold,0,0,10.26));g.rotation.z=p.rot*Math.PI/180;return g},
+  rj45(p){const g=new THREE.Group(),L=21.3,o=p.edge+.8-L/2;
+   g.add(box(L,15.9,13.3,M.nickel,o),box(1.3,11.7,8.2,M.dark,o+L/2-.6,0,1.2),box(.7,2.6,1.6,M.ledG,o+L/2-.3,5.6,10.6),box(.7,2.6,1.6,M.ledY,o+L/2-.3,-5.6,10.6));
+   g.rotation.z=Math.atan2(p.dy,p.dx);return g},
+  tblock(p){const g=new THREE.Group();g.add(box(10.16,8.2,10,M.green));
+   for(const s of[-2.54,2.54])g.add(box(3.4,.8,3.4,M.dark,s,3.75,2.4),cyl(1.6,.3,M.nickel,s,-1,10),box(2.8,.45,.12,M.dark,s,-1,10.3));
+   g.rotation.z=Math.atan2(p.dy,p.dx)-Math.PI/2;return g},
+  toggle(p){const g=new THREE.Group();g.add(box(13,8.1,9.5,M.red),cyl(3,6,M.chrome,0,0,9.5),cyl(4.3,1.4,M.chrome,0,0,12,6));
+   const pv=new THREE.Group();pv.position.z=15.4;const lv=cyl(.75,11,M.chrome,0,0,0,20,1.05);pv.add(lv);pv.rotation.y=.32;g.add(pv);
+   g.rotation.z=p.rot*Math.PI/180;return g},
+  header(p){const g=new THREE.Group();g.add(box(2.54*p.n,2.54,2.5,M.black));
+   for(let k=0;k<p.n;k++)g.add(box(.64,.64,8.5,M.gold,(k-(p.n-1)/2)*2.54,0,-.1));g.rotation.z=p.rot*Math.PI/180;return g},
+  tp(){const g=new THREE.Group();g.add(cyl(.45,3.2,M.nickel));const t=new THREE.Mesh(new THREE.TorusGeometry(1.1,.28,10,24),M.nickel);t.position.z=4.2;t.rotation.x=Math.PI/2;g.add(t);return g},
+  qfn(p){const g=new THREE.Group();g.add(box(p.s,p.s,.9,M.black),cyl(.32,.02,M.grey,-p.s/2+.8,p.s/2-.8,.9));return g},
+  sot23(p){const g=new THREE.Group();g.add(box(2.9,1.6,1.1,M.black,0,0,.05));for(const x of[-.95,0,.95])for(const y of[-1.15,1.15])g.add(box(.4,.7,.15,M.nickel,x,y));
+   g.rotation.z=p.rot*Math.PI/180;return g},
+  sot223(p){const g=new THREE.Group();g.add(box(3.5,6.5,1.6,M.black,0,0,.05),box(1.4,3,.2,M.nickel,2.45,0));for(const y of[-2.3,0,2.3])g.add(box(1.4,.7,.2,M.nickel,-2.45,y));
+   g.rotation.z=p.rot*Math.PI/180;return g},
+  chip(p){const g=new THREE.Group();g.add(box(1.1,1.25,.85,p.k=='C'?M.tan:M.black),box(.45,1.27,.87,M.nickel,-.775),box(.45,1.27,.87,M.nickel,.775));
+   g.rotation.z=p.rot*Math.PI/180;return g},
+  mount(){const g=new THREE.Group();g.add(cyl(2.75,1.7,M.nickel),box(3.6,.5,.2,M.dark,0,0,1.6),box(.5,3.6,.2,M.dark,0,0,1.6),cyl(2.9,10,M.nylon,0,0,-T-10,6));return g},
+  box(){return box(1.5,1.5,1,M.black)}};
+ fetch('parts.json').then(r=>r.json()).then(list=>{for(const p of list){const g=(B[p.t]||B.box)(p);
+   g.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});
+   if(p.side==='B'){const w=new THREE.Group();w.rotation.x=Math.PI;w.position.set(p.x,p.y,-T/2-.015);g.rotation.z=-g.rotation.z;w.add(g);partsG.add(w)}
+   else{g.position.set(p.x,p.y,T/2+.015);partsG.add(g)}}});
+ for(const m of[meshes.top,meshes.bot])m.material.envMapIntensity=.3;core.material.forEach(m=>m.envMapIntensity=.4);
+ meshes.top.receiveShadow=true;meshes.bot.receiveShadow=true;core.receiveShadow=true;core.castShadow=true;
+ const shadowPlane=new THREE.Mesh(new THREE.PlaneGeometry(600,600),new THREE.ShadowMaterial({opacity:.16}));shadowPlane.position.z=-T/2-10.05;shadowPlane.receiveShadow=true;scene.add(shadowPlane);
+ const btnP=document.getElementById('bParts');btnP.onclick=()=>{partsOn=!partsOn;btnP.setAttribute('aria-pressed',partsOn?'true':'false')};
  let e=0,goal=0;
  const btnE=document.getElementById('bExp');
  btnE.onclick=()=>{goal=goal?0:1;btnE.setAttribute('aria-pressed',goal?'true':'false');btnE.textContent=goal?'Collapse stackup':'Explode stackup'};
@@ -132,7 +175,7 @@ fetch('drills.json').then(r=>r.json()).then(drills=>{
  let last=performance.now();
  function tick(now){const dt=Math.min(.1,((now||last)-last)/1000);last=now||last;
   e+=reduce?(goal-e):(goal-e)*(1-Math.exp(-dt*6));if(Math.abs(goal-e)<2e-3)e=goal;
-  const asm=e<0.01;core.visible=asm&&LAYERS[4].on;tubes.visible=asm;
+  const asm=e<0.01;core.visible=asm&&LAYERS[4].on;tubes.visible=asm;partsG.visible=asm&&partsOn;shadowPlane.visible=partsG.visible&&cam.position.z>-T/2-10;
   for(const L of LAYERS){const m=meshes[L.id];m.position.z=L.z*(1-e)+L.ez*e+(L.slab?0:0);
    m.visible=L.on&&(L.flip!==undefined||!asm);if(L.slab)m.material.opacity=.35*e}
   ctl.update();ren.render(scene,cam);requestAnimationFrame(tick)}

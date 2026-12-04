@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TX + RX ADAR stack</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Archivo:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: fab-house assembly preview, technical and exact
+   IDEA: the two boards bolted back to back on the bench, hardware visible
+   PICTURE: orbitable 3D stack, TX on top, RX flipped beneath, M2 standoffs at the corners
+   COLOUR and TYPE: white stage, OSH Park purple boards, copper #d98c4a accent; Archivo
+   LAYOUT: viewer left, assembly card and controls right, stacks on phones */
+:root{color-scheme:light dark;--bg:light-dark(#e9e7e2,#121314);--ink:light-dark(#16171a,#ecebe8);--mut:light-dark(#5b5d62,#9a9b9f);--card:light-dark(#fff,#1b1c1e);--rule:light-dark(#d4d1ca,#2c2d30);--cu:#d98c4a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+header{padding:20px max(3vw,16px) 8px;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px}
+h1{font:800 clamp(26px,3.4vw,40px)/1.05 Archivo,system-ui,sans-serif;font-stretch:112%;margin:0;text-wrap:balance}
+header p{margin:0;color:var(--mut)}
+main{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;padding:8px max(3vw,16px) 28px}
+.stage{position:relative;height:min(80vh,860px);min-height:440px;border-radius:10px;overflow:hidden;background:#fff;border:1px solid var(--rule)}
+.stage canvas{display:block;width:100%;height:100%}
+.load{position:absolute;inset:0;display:grid;place-items:center;color:#555;font-size:15px;pointer-events:none}
+.ctl{position:absolute;left:12px;right:12px;bottom:12px;display:flex;flex-wrap:wrap;gap:8px}
+button{font:600 14px Archivo,sans-serif;min-height:40px;padding:0 14px;border-radius:8px;border:1px solid #2a2b2f;background:#2a2b2f;color:#f2f2f2;cursor:pointer}
+button[aria-pressed=true]{background:var(--cu);border-color:var(--cu);color:#1a1006}
+button:focus-visible{outline:2px solid var(--cu);outline-offset:2px}
+.hint{position:absolute;top:10px;left:12px;color:#6b6d72;font-size:13px}
+.tag{position:absolute;top:10px;right:12px;display:flex;flex-direction:column;gap:4px;align-items:flex-end;font-size:13px;color:#3b3d42}
+.tag b{font-weight:600}
+aside{display:flex;flex-direction:column;gap:14px}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:16px}
+.card h2{font:800 17px Archivo,sans-serif;margin:0 0 10px}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:0;font-size:14px}
+dt{color:var(--mut)}dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
+.note{font-size:13px;color:var(--mut);margin:10px 0 0}
+.big{font:800 clamp(30px,4vw,40px)/1 Archivo,sans-serif;font-stretch:112%;font-variant-numeric:tabular-nums}
+label.sl{display:block;font-size:14px;margin-top:12px}
+input[type=range]{width:100%;height:32px;accent-color:var(--cu)}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}.stage{height:64vh}}
+</style></head><body>
+<header><h1>TX + RX back to back on M2 standoffs</h1><p>Both boards from their Gerbers, joined at the four corner holes</p></header>
+<main>
+<section class="stage" id="stage"><div class="load" id="load">Loading boards… 0%</div>
+<div class="hint">Drag to orbit · scroll to zoom · right-drag to pan</div>
+<div class="tag"><span><b>TX_ADAR</b> faces up</span><span><b>RX_ADAR</b> faces down</span></div>
+<div class="ctl">
+<button id="vIso" aria-pressed="true">Angled</button><button id="vTx" aria-pressed="false">TX side</button><button id="vRx" aria-pressed="false">RX side</button><button id="vEdge" aria-pressed="false">Edge on</button>
+<button id="bSep" aria-pressed="false">Separate</button><button id="bTm" aria-pressed="false">Trace map</button><button id="bParts" aria-pressed="true">Parts</button>
+</div></section>
+<aside>
+<div class="card"><h2>Overall stack height</h2><div class="big" id="hTot">—</div>
+<p class="note">Measured over the tallest parts on both outer faces, with the standoff length below.</p>
+<label class="sl" for="gap">Standoff length: <b id="gapV">10</b> mm</label>
+<input id="gap" type="range" min="4" max="25" step="1" value="10">
+<dl style="margin-top:8px"><dt>Board-to-board gap</dt><dd id="gapD">10.0 mm</dd><dt>Tallest bottom-side SMD</dt><dd>1.15 mm (SOT-23-6)</dd><dt>Clear air between SMDs</dt><dd id="clr">—</dd></dl>
+<p class="note">Leave room for through-hole leads too: SMA, RJ45, toggle and terminal-block pins poke out 1.5–3 mm on the bottom of each board.</p></div>
+<div class="card"><h2>How they mate</h2><dl>
+<dt>Hardware</dt><dd>4 × M2 hex standoff, 8 × M2 screw</dd>
+<dt>Corner holes</dt><dd>Ø2.2 mm plated, both boards</dd>
+<dt>Hole pattern</dt><dd>57.2 × 147.1 mm, both boards</dd>
+<dt>RX flip</dt><dd>About the long axis</dd>
+<dt>Outline offset</dt><dd id="off">—</dd>
+<dt>TX outline</dt><dd>65.0 × 153.6 mm</dd>
+<dt>RX outline</dt><dd>64.6 × 154.2 mm</dd>
+</dl><p class="note">RX is flipped about its long axis, so both SMA fans sit at the same end. The other mounting holes don't line up between the boards (TX at y = 25.8 and centre, RX at y = 0 and −15.9), so they stay empty. Parts are generic bodies placed from the Gerber pin attributes.</p></div>
+</aside></main>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/environments/RoomEnvironment.js"></script>
+<script>
+{
+const T=1.5418,R=4;
+const CFG=[{id:'tx',W:65,H:153.6},{id:'rx',W:64.6,H:154.2}];
+const stage=document.getElementById('stage'),load=document.getElementById('load');
+const ren=new THREE.WebGLRenderer({antialias:true});ren.setClearColor(0xffffff,1);
+ren.setPixelRatio(Math.min(devicePixelRatio,2));ren.outputEncoding=THREE.sRGBEncoding;ren.shadowMap.enabled=true;ren.shadowMap.type=THREE.PCFSoftShadowMap;
+ren.toneMapping=THREE.ACESFilmicToneMapping;ren.toneMappingExposure=.95;
+stage.prepend(ren.domElement);
+const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(35,1,1,4000);cam.up.set(0,0,1);
+{const pm=new THREE.PMREMGenerator(ren);scene.environment=pm.fromScene(new THREE.RoomEnvironment(),.04).texture}
+const ctl=new THREE.OrbitControls(cam,ren.domElement);ctl.enableDamping=true;
+scene.add(new THREE.HemisphereLight(0xffffff,0x8a8a92,.3));
+const key=new THREE.DirectionalLight(0xffffff,.75);key.position.set(-60,-80,180);scene.add(key);
+key.castShadow=true;key.shadow.mapSize.set(2048,2048);Object.assign(key.shadow.camera,{left:-120,right:120,top:120,bottom:-120,near:10,far:600});key.shadow.bias=-.0004;key.shadow.normalBias=.05;
+{const f=new THREE.DirectionalLight(0xffffff,.55);f.position.set(-40,-60,-200);scene.add(f);const r=new THREE.DirectionalLight(0xffeedd,.35);r.position.set(90,120,-120);scene.add(r)}
+const mgr=new THREE.LoadingManager();mgr.onProgress=(u,i,n)=>{load.textContent='Loading boards… '+Math.round(i/n*100)+'%'};mgr.onLoad=()=>load.remove();
+const tl=new THREE.TextureLoader(mgr);
+ const mat=(c,m=0,r=.5)=>new THREE.MeshStandardMaterial({color:c,metalness:m,roughness:r,envMapIntensity:m?1:.35});
+ const M={gold:mat(0xe2b64c,1,.28),chrome:mat(0xe9ebee,1,.15),nickel:mat(0xc7cacf,1,.32),black:mat(0x1c1c1f,0,.55),ptfe:mat(0xf5f3ec,0,.6),
+  red:mat(0xa3121a,0,.4),green:mat(0x2e9b4b,0,.55),tan:mat(0xb99a6a,0,.6),nylon:mat(0xf3f1ea,0,.45),dark:mat(0x0b0b0c,0,.9),
+  ledG:mat(0x7cff7c,0,.3),ledY:mat(0xffd23c,0,.3),grey:mat(0x6a6c70,0,.6)};M.steel=mat(0xd3d6da,1,.22);
+ const box=(w,d,h,m,x=0,y=0,z=0)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(w,d,h),m);o.position.set(x,y,z+h/2);return o};
+ const cyl=(r,h,m,x=0,y=0,z=0,seg=28,r2)=>{const o=new THREE.Mesh(new THREE.CylinderGeometry(r,r2??r,h,seg),m);o.rotation.x=Math.PI/2;o.position.set(x,y,z+h/2);return o};
+ const B={
+  sma(p){const g=new THREE.Group(),S=M.steel;g.add(box(6.35,6.35,1.8,S),cyl(4.62,2.2,S,0,0,1.8,6),cyl(3.15,6.3,S,0,0,4.0));
+   for(let k=0;k<9;k++)g.add(cyl(3.24,.22,S,0,0,4.7+k*.6));
+   g.add(cyl(1.46,.06,M.dark,0,0,10.3),cyl(.635,.12,M.gold,0,0,10.26));g.rotation.z=p.rot*Math.PI/180;return g},
+  rj45(p){const g=new THREE.Group(),L=21.3,o=p.edge+.8-L/2;
+   g.add(box(L,15.9,13.3,M.nickel,o),box(1.3,11.7,8.2,M.dark,o+L/2-.6,0,1.2),box(.7,2.6,1.6,M.ledG,o+L/2-.3,5.6,10.6),box(.7,2.6,1.6,M.ledY,o+L/2-.3,-5.6,10.6));
+   g.rotation.z=Math.atan2(p.dy,p.dx);return g},
+  tblock(p){const g=new THREE.Group();g.add(box(10.16,8.2,10,M.green));
+   for(const s of[-2.54,2.54])g.add(box(3.4,.8,3.4,M.dark,s,3.75,2.4),cyl(1.6,.3,M.nickel,s,-1,10),box(2.8,.45,.12,M.dark,s,-1,10.3));
+   g.rotation.z=Math.atan2(p.dy,p.dx)-Math.PI/2;return g},
+  toggle(p){const g=new THREE.Group();g.add(box(13,8.1,9.5,M.red),cyl(3,6,M.chrome,0,0,9.5),cyl(4.3,1.4,M.chrome,0,0,12,6));
+   const pv=new THREE.Group();pv.position.z=15.4;const lv=cyl(.75,11,M.chrome,0,0,0,20,1.05);pv.add(lv);pv.rotation.y=.32;g.add(pv);
+   g.rotation.z=p.rot*Math.PI/180;return g},
+  header(p){const g=new THREE.Group();g.add(box(2.54*p.n,2.54,2.5,M.black));
+   for(let k=0;k<p.n;k++)g.add(box(.64,.64,8.5,M.gold,(k-(p.n-1)/2)*2.54,0,-.1));g.rotation.z=p.rot*Math.PI/180;return g},
+  tp(){const g=new THREE.Group();g.add(cyl(.45,3.2,M.nickel));const t=new THREE.Mesh(new THREE.TorusGeometry(1.1,.28,10,24),M.nickel);t.position.z=4.2;t.rotation.x=Math.PI/2;g.add(t);return g},
+  qfn(p){const g=new THREE.Group();g.add(box(p.s,p.s,.9,M.black),cyl(.32,.02,M.grey,-p.s/2+.8,p.s/2-.8,.9));return g},
+  sot23(p){const g=new THREE.Group();g.add(box(2.9,1.6,1.1,M.black,0,0,.05));for(const x of[-.95,0,.95])for(const y of[-1.15,1.15])g.add(box(.4,.7,.15,M.nickel,x,y));
+   g.rotation.z=p.rot*Math.PI/180;return g},
+  sot223(p){const g=new THREE.Group();g.add(box(3.5,6.5,1.6,M.black,0,0,.05),box(1.4,3,.2,M.nickel,2.45,0));for(const y of[-2.3,0,2.3])g.add(box(1.4,.7,.2,M.nickel,-2.45,y));
+   g.rotation.z=p.rot*Math.PI/180;return g},
+  chip(p){const g=new THREE.Group();g.add(box(1.1,1.25,.85,p.k=='C'?M.tan:M.black),box(.45,1.27,.87,M.nickel,-.775),box(.45,1.27,.87,M.nickel,.775));
+   g.rotation.z=p.rot*Math.PI/180;return g},
+  mount(){const g=new THREE.Group();g.add(cyl(2.75,1.7,M.nickel),box(3.6,.5,.2,M.dark,0,0,1.6),box(.5,3.6,.2,M.dark,0,0,1.6),cyl(2.9,10,M.nylon,0,0,-T-10,6));return g},
+  box(){return box(1.5,1.5,1,M.black)}};
+function outline(W,H){const s=new THREE.Shape(),x=W/2,y=H/2;
+ s.moveTo(-x+R,-y);s.lineTo(x-R,-y);s.absarc(x-R,-y+R,R,-Math.PI/2,0);s.lineTo(x,y-R);s.absarc(x-R,y-R,R,0,Math.PI/2);
+ s.lineTo(-x+R,y);s.absarc(-x+R,y-R,R,Math.PI/2,Math.PI);s.lineTo(-x,-y+R);s.absarc(-x+R,-y+R,R,Math.PI,1.5*Math.PI);return s}
+function tex(c,f){const t=tl.load(c.id+'/'+f);t.encoding=THREE.sRGBEncoding;t.anisotropy=ren.capabilities.getMaxAnisotropy();t.repeat.set(1/c.W,1/c.H);t.offset.set(.5,.5);return t}
+function buildBoard(c,drills,parts){
+ const g=new THREE.Group(),big=drills.filter(d=>d[2]>=.85);
+ const holed=()=>{const s=outline(c.W,c.H);for(const d of big){const p=new THREE.Path();p.absarc(d[0],d[1],d[2]/2,0,Math.PI*2,true);s.holes.push(p)}return s};
+ const core=new THREE.Mesh(new THREE.ExtrudeGeometry(holed(),{depth:T-.03,bevelEnabled:false,curveSegments:24}),[mat(0x1a1a16,0,.9),mat(0xb9a874,0,.75)]);
+ core.position.z=-(T-.03)/2;core.castShadow=core.receiveShadow=true;g.add(core);
+ for(const d of big){if(!d[3])continue;const t=new THREE.Mesh(new THREE.CylinderGeometry(d[2]/2,d[2]/2,T,20,1,true),new THREE.MeshStandardMaterial({color:0xd8b65a,metalness:.9,roughness:.3,side:THREE.DoubleSide}));t.rotation.x=Math.PI/2;t.position.set(d[0],d[1],0);g.add(t)}
+ const cg=new THREE.ShapeGeometry(holed(),24),caps=[];
+ [['top.png','tm_top.png',T/2+.012,0],['bottom.png','tm_bottom.png',-T/2-.012,1]].forEach(([a,b,z,f])=>{
+  const m=new THREE.Mesh(cg,new THREE.MeshStandardMaterial({map:tex(c,a),transparent:true,alphaTest:.5,roughness:.45,metalness:.15,envMapIntensity:.3}));
+  m.userData={n:m.material.map,tm:tex(c,b)};m.position.z=z;if(f)m.rotation.y=Math.PI;m.receiveShadow=true;caps.push(m);g.add(m)});
+ const pg=new THREE.Group();g.add(pg);
+ for(const p of parts){if(p.t==='mount')continue;const o=(B[p.t]||B.box)(p);o.traverse(q=>{if(q.isMesh){q.castShadow=q.receiveShadow=true}});
+  if(p.side==='B'){const w=new THREE.Group();w.rotation.x=Math.PI;w.position.set(p.x,p.y,-T/2-.015);o.rotation.z=-o.rotation.z;w.add(o);pg.add(w)}
+  else{o.position.set(p.x,p.y,T/2+.015);pg.add(o)}}
+ const ms=parts.filter(p=>p.t==='mount');
+ const corners=[[1,1],[1,-1],[-1,1],[-1,-1]].map(([sx,sy])=>ms.reduce((a,b)=>sx*b.x+sy*b.y>sx*a.x+sy*a.y?b:a));
+ return {g,caps,pg,corners};
+}
+const head=()=>{const h=new THREE.Group();h.add(cyl(1.9,1.3,M.nickel),box(2.6,.4,.15,M.dark,0,0,1.2),box(.4,2.6,.15,M.dark,0,0,1.2));h.traverse(q=>{if(q.isMesh)q.castShadow=true});return h};
+Promise.all(CFG.flatMap(c=>['drills','parts'].map(f=>fetch(c.id+'/'+f+'.json').then(r=>r.json())))).then(([td,tp,rd,rp])=>{
+ const tx=buildBoard(CFG[0],td,tp),rx=buildBoard(CFG[1],rd,rp);
+ const cen=a=>[a.reduce((s,p)=>s+p.x,0)/4,a.reduce((s,p)=>s+p.y,0)/4];
+ const [tcx,tcy]=cen(tx.corners),[rcx,rcy]=cen(rx.corners);
+ const dx=tcx+rcx,dy=tcy-rcy; // RX flipped about y: local x -> -x
+ document.getElementById('off').textContent=`RX moved ${Math.abs(dx).toFixed(1)} mm ${dx<0?'−x':'+x'}, ${Math.abs(dy).toFixed(1)} mm ${dy<0?'−y':'+y'}`;
+ rx.g.rotation.y=Math.PI;
+ const stack=new THREE.Group();scene.add(stack);stack.add(tx.g,rx.g);
+ const hw=new THREE.Group();stack.add(hw);
+ const so=[],hT=[],hR=[];
+ for(const p of tx.corners){const s=new THREE.Mesh(new THREE.CylinderGeometry(2.31,2.31,1,6),M.gold);s.rotation.x=Math.PI/2;s.castShadow=true;s.position.set(p.x,p.y,0);so.push(s);hw.add(s);
+  const a=head();a.position.set(p.x,p.y,0);hT.push(a);hw.add(a);const b=head();b.rotation.x=Math.PI;b.position.set(p.x,p.y,0);hR.push(b);hw.add(b)}
+ const shadow=new THREE.Mesh(new THREE.PlaneGeometry(800,800),new THREE.ShadowMaterial({opacity:.15}));shadow.receiveShadow=true;scene.add(shadow);
+ let gap=10,sep=0,sepGoal=0,partsOn=true,tmOn=false;
+ const tops=new THREE.Box3();
+ function layout(){
+  const zt=gap/2+T/2+sep*18,zr=-(gap/2+T/2)-sep*18;
+  tx.g.position.set(0,0,zt);rx.g.position.set(dx,dy,zr);
+  for(const s of so){s.scale.y=gap;s.position.z=sep*18*0}
+  hT.forEach(h=>h.position.z=zt+T/2);hR.forEach(h=>h.position.z=zr-T/2);
+  tx.pg.visible=rx.pg.visible=partsOn;
+  stack.updateMatrixWorld(true);tops.setFromObject(stack);shadow.position.z=tops.min.z-.05;
+ }
+ function stats(){const s=sep;sep=0;layout();const h=tops.max.z-tops.min.z;sep=s;layout();
+  document.getElementById('hTot').textContent=h.toFixed(1)+' mm';
+  document.getElementById('gapV').textContent=gap;document.getElementById('gapD').textContent=gap.toFixed(1)+' mm';
+  document.getElementById('clr').textContent=Math.max(0,gap-2*1.15).toFixed(1)+' mm'}
+ const gs=document.getElementById('gap');gs.oninput=()=>{gap=+gs.value;stats()};
+ const tog=(id,f)=>{const b=document.getElementById(id);b.onclick=()=>{const v=f();b.setAttribute('aria-pressed',v?'true':'false')}};
+ tog('bParts',()=>{partsOn=!partsOn;stats();return partsOn});
+ tog('bTm',()=>{tmOn=!tmOn;for(const c of[...tx.caps,...rx.caps]){c.material.map=tmOn?c.userData.tm:c.userData.n;c.material.metalness=tmOn?0:.15;c.material.needsUpdate=true}return tmOn});
+ tog('bSep',()=>{sepGoal=sepGoal?0:1;return !!sepGoal});
+ stats();
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;let last=performance.now();
+ function tick(now){const dt=Math.min(.1,((now||last)-last)/1000);last=now||last;
+  if(sep!==sepGoal){sep+=reduce?(sepGoal-sep):(sepGoal-sep)*(1-Math.exp(-dt*6));if(Math.abs(sepGoal-sep)<2e-3)sep=sepGoal;layout()}
+  shadow.visible=cam.position.z>shadow.position.z;
+  ctl.update();ren.render(scene,cam);requestAnimationFrame(tick)}
+ requestAnimationFrame(tick);
+});
+const views={vIso:[[120,-170,120],[0,0,1]],vTx:[[0,0,300],[0,1,0]],vRx:[[0,0,-300],[0,1,0]],vEdge:[[190,0,0],[0,0,1]]};
+function setView(id){const[v,u]=views[id];cam.position.set(...v);cam.up.set(...u);ctl.target.set(0,0,0);cam.lookAt(0,0,0);ctl.update();
+ for(const b of Object.keys(views))document.getElementById(b).setAttribute('aria-pressed',b===id?'true':'false')}
+for(const b of Object.keys(views))document.getElementById(b).onclick=()=>setView(b);
+setView('vIso');
+function size(){const w=stage.clientWidth,h=stage.clientHeight;ren.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+const ro=new ResizeObserver(size);ro.observe(stage);size();
+}
+</script></body></html>
