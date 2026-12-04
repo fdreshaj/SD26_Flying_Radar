@@ -21,7 +21,7 @@
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
-
+#include "dac_sweep.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -31,7 +31,14 @@
 
 /* Private define ------------------------------------------------------------*/
 /* USER CODE BEGIN PD */
+/* ADC DMA: one half-buffer = 1/10 of a sweep (570 samples = 5.7 ms), so every
+ * 10th half/full-transfer callback lands exactly on a sweep boundary. */
+#define ADC_HALF_FRAMES   (SWEEP_LEN / 10u)
+#define ADC_BUF_FRAMES    (2u * ADC_HALF_FRAMES)
 
+#if (SWEEP_LEN % 10u) != 0u
+#error "SWEEP_LEN must be a multiple of 10 for the ADC block alignment"
+#endif
 /* USER CODE END PD */
 
 /* Private macro -------------------------------------------------------------*/
@@ -61,7 +68,15 @@ TIM_HandleTypeDef htim8;
 PCD_HandleTypeDef hpcd_USB_FS;
 
 /* USER CODE BEGIN PV */
+/* Dual regular-simultaneous mode packs both ADCs of a pair into one 32-bit word:
+ * bits 15:0 = master (ADC1 / ADC3), bits 31:16 = slave (ADC2 / ADC4). */
+static uint32_t adc12_buf[ADC_BUF_FRAMES];   /* ADC1 = IF1, ADC2 = IF2 */
+static uint32_t adc34_buf[ADC_BUF_FRAMES];   /* ADC3 = IF3, ADC4 = IF4 */
 
+/* Count of half-buffers completed per pair. Block n covers sweep samples
+ * (n % 10) * ADC_HALF_FRAMES ... + ADC_HALF_FRAMES - 1 of sweep n / 10. */
+static volatile uint32_t adc12_blocks;
+static volatile uint32_t adc34_blocks;
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -80,7 +95,8 @@ static void MX_DAC1_Init(void);
 static void MX_TIM8_Init(void);
 static void MX_USB_PCD_Init(void);
 /* USER CODE BEGIN PFP */
-
+static void Seq_Pulse(GPIO_TypeDef *port, uint16_t pins);
+static void Radar_Start(void);
 /* USER CODE END PFP */
 
 /* Private user code ---------------------------------------------------------*/
@@ -130,7 +146,7 @@ int main(void)
   MX_TIM8_Init();
   MX_USB_PCD_Init();
   /* USER CODE BEGIN 2 */
-
+  Radar_Start();
   /* USER CODE END 2 */
 
   /* Infinite loop */
@@ -835,9 +851,16 @@ static void MX_GPIO_Init(void)
   __HAL_RCC_GPIOA_CLK_ENABLE();
   __HAL_RCC_GPIOB_CLK_ENABLE();
   __HAL_RCC_GPIOE_CLK_ENABLE();
+  __HAL_RCC_GPIOD_CLK_ENABLE();
 
   /*Configure GPIO pin Output Level */
   HAL_GPIO_WritePin(GPIOC, SPI1_SD_CS_Pin|SPI2_Rx_CS_Pin|SPI3_Tx_CS_Pin, GPIO_PIN_SET);
+
+  /*Configure GPIO pin Output Level */
+  HAL_GPIO_WritePin(MRST_Tx_GPIO_Port, MRST_Tx_Pin, GPIO_PIN_RESET);
+
+  /*Configure GPIO pin Output Level */
+  HAL_GPIO_WritePin(GPIOD, RxRST_Pin|MRST_Rx_Pin|TxRST_Pin, GPIO_PIN_RESET);
 
   /*Configure GPIO pin Output Level */
   HAL_GPIO_WritePin(GPIOC, RxADV_Pin|TxADV_Pin, GPIO_PIN_RESET);
@@ -848,6 +871,20 @@ static void MX_GPIO_Init(void)
   GPIO_InitStruct.Pull = GPIO_PULLUP;
   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_HIGH;
   HAL_GPIO_Init(GPIOC, &GPIO_InitStruct);
+
+  /*Configure GPIO pin : MRST_Tx_Pin */
+  GPIO_InitStruct.Pin = MRST_Tx_Pin;
+  GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
+  GPIO_InitStruct.Pull = GPIO_NOPULL;
+  GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
+  HAL_GPIO_Init(MRST_Tx_GPIO_Port, &GPIO_InitStruct);
+
+  /*Configure GPIO pins : RxRST_Pin MRST_Rx_Pin TxRST_Pin */
+  GPIO_InitStruct.Pin = RxRST_Pin|MRST_Rx_Pin|TxRST_Pin;
+  GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
+  GPIO_InitStruct.Pull = GPIO_NOPULL;
+  GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
+  HAL_GPIO_Init(GPIOD, &GPIO_InitStruct);
 
   /*Configure GPIO pins : RxADV_Pin TxADV_Pin */
   GPIO_InitStruct.Pin = RxADV_Pin|TxADV_Pin;
@@ -862,7 +899,108 @@ static void MX_GPIO_Init(void)
 }
 
 /* USER CODE BEGIN 4 */
+/**
+  * @brief  Short high pulse on ADAR sequencer lines (RST / ADV).
+  *         The ADARs need >= 10 ns; this gives ~1-2 us so the edge survives
+  *         the RJ45 cable and the TXB0101 level shifters.
+  */
+static void Seq_Pulse(GPIO_TypeDef *port, uint16_t pins)
+{
+  HAL_GPIO_WritePin(port, pins, GPIO_PIN_SET);
+  for (volatile uint32_t i = 0; i < 50u; i++)
+  {
+  }
+  HAL_GPIO_WritePin(port, pins, GPIO_PIN_RESET);
+  for (volatile uint32_t i = 0; i < 50u; i++)
+  {
+  }
+}
 
+/**
+  * @brief  Bring up the sweep, the ADAR sequencers and the ADCs, then start
+  *         TIM3 so the DAC, TIM8 and all four ADCs begin on the same tick.
+  *
+  * TODO: the ADAR2001/ADAR2004 SPI register setup (sequencer states, loop
+  * depths, latch enable) is not written yet. It must run before this.
+  */
+static void Radar_Start(void)
+{
+  /* 1. Sweep table in RAM. */
+  DAC_Sweep_BuildTable();
+
+  /* 2. Reset every ADAR sequencer to Mode 0. */
+  Seq_Pulse(RxRST_GPIO_Port, RxRST_Pin);
+  Seq_Pulse(TxRST_GPIO_Port, TxRST_Pin);
+  Seq_Pulse(MRST_Rx_GPIO_Port, MRST_Rx_Pin);
+  Seq_Pulse(MRST_Tx_GPIO_Port, MRST_Tx_Pin);
+
+  /* 3. One-time Rx/Tx advance: Mode 0 (sleep by default) -> State 1 (active).
+   *    Rx and Tx use a single state, so RxADV/TxADV are not pulsed again. */
+  Seq_Pulse(RxADV_GPIO_Port, RxADV_Pin);
+  Seq_Pulse(TxADV_GPIO_Port, TxADV_Pin);
+
+  /* 4. ADC calibration (differential inputs), then arm both dual-mode pairs.
+   *    The ADCs are triggered by TIM3 TRGO, so nothing converts yet. */
+  if (HAL_ADCEx_Calibration_Start(&hadc1, ADC_DIFFERENTIAL_ENDED) != HAL_OK ||
+      HAL_ADCEx_Calibration_Start(&hadc2, ADC_DIFFERENTIAL_ENDED) != HAL_OK ||
+      HAL_ADCEx_Calibration_Start(&hadc3, ADC_DIFFERENTIAL_ENDED) != HAL_OK ||
+      HAL_ADCEx_Calibration_Start(&hadc4, ADC_DIFFERENTIAL_ENDED) != HAL_OK)
+  {
+    Error_Handler();
+  }
+  if (HAL_ADCEx_MultiModeStart_DMA(&hadc1, adc12_buf, ADC_BUF_FRAMES) != HAL_OK ||
+      HAL_ADCEx_MultiModeStart_DMA(&hadc3, adc34_buf, ADC_BUF_FRAMES) != HAL_OK)
+  {
+    Error_Handler();
+  }
+
+  /* 5. Arm the DAC sweep (waits for TIM3 TRGO). */
+  if (DAC_Sweep_Start() != HAL_OK)
+  {
+    Error_Handler();
+  }
+
+  /* 6. MADV pulses. TIM8 sits at CNT = 0, so CH2/CH4 go high as soon as they
+   *    are enabled and fall on the first TIM3 tick: that first falling edge
+   *    moves the multipliers from Mode 0 to State 1 (BPF low). After that the
+   *    pulses alternate State 2 (BPF high, ~32 GHz) and State 1 (flyback).
+   *    CH1/CH3 have no output; their OCxREF only feeds the combined mode. */
+  if (HAL_TIM_PWM_Start(&htim8, TIM_CHANNEL_2) != HAL_OK ||
+      HAL_TIM_PWM_Start(&htim8, TIM_CHANNEL_4) != HAL_OK)
+  {
+    Error_Handler();
+  }
+
+  /* 7. Last: the 100 kHz master clock. DAC, TIM8 and ADCs start together. */
+  if (HAL_TIM_Base_Start(&htim3) != HAL_OK)
+  {
+    Error_Handler();
+  }
+}
+
+void HAL_ADC_ConvHalfCpltCallback(ADC_HandleTypeDef *hadc)
+{
+  if (hadc->Instance == ADC1)
+  {
+    adc12_blocks++;   /* adc12_buf[0 .. ADC_HALF_FRAMES-1] is ready */
+  }
+  else if (hadc->Instance == ADC3)
+  {
+    adc34_blocks++;
+  }
+}
+
+void HAL_ADC_ConvCpltCallback(ADC_HandleTypeDef *hadc)
+{
+  if (hadc->Instance == ADC1)
+  {
+    adc12_blocks++;   /* adc12_buf[ADC_HALF_FRAMES .. end] is ready */
+  }
+  else if (hadc->Instance == ADC3)
+  {
+    adc34_blocks++;
+  }
+}
 /* USER CODE END 4 */
 
 /**

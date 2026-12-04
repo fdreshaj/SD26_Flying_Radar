@@ -65,6 +65,14 @@ void Error_Handler(void);
 #define SPI2_Rx_CS_GPIO_Port GPIOC
 #define SPI3_Tx_CS_Pin GPIO_PIN_2
 #define SPI3_Tx_CS_GPIO_Port GPIOC
+#define MRST_Tx_Pin GPIO_PIN_11
+#define MRST_Tx_GPIO_Port GPIOB
+#define RxRST_Pin GPIO_PIN_8
+#define RxRST_GPIO_Port GPIOD
+#define MRST_Rx_Pin GPIO_PIN_9
+#define MRST_Rx_GPIO_Port GPIOD
+#define TxRST_Pin GPIO_PIN_10
+#define TxRST_GPIO_Port GPIOD
 #define RxADV_Pin GPIO_PIN_6
 #define RxADV_GPIO_Port GPIOC
 #define TxADV_Pin GPIO_PIN_8
