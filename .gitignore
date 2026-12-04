@@ -41,3 +41,7 @@ fp-info-cache
 
 # Local project settings
 *.kicad_prl
+
+# STM32CubeIDE build output
+STM32/Debug/
+STM32/Release/
