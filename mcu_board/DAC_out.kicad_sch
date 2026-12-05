@@ -1012,7 +1012,7 @@
 				)
 			)
 		)
-		(property "Description" "10 nF 5% 25 V C0G MLCC, 0402 (DAC filter)"
+		(property "Description" "Unpolarized capacitor"
 			(at 63.5 74.93 0)
 			(hide yes)
 			(show_name no)
@@ -1194,7 +1194,7 @@
 				)
 			)
 		)
-		(property "Description" "10 kOhm 1% 1/16 W thick film, 0402"
+		(property "Description" "Resistor"
 			(at 101.6 95.25 0)
 			(hide yes)
 			(show_name no)
@@ -1376,7 +1376,7 @@
 				)
 			)
 		)
-		(property "Description" "100 nF 50 V X7R MLCC, 0402 (U3 +18V bypass)"
+		(property "Description" "Unpolarized capacitor"
 			(at 83.82 50.8 0)
 			(hide yes)
 			(show_name no)
@@ -1623,7 +1623,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/opa991.pdf"
+		(property "Datasheet" "http://www.ti.com/lit/ds/symlink/opa197.pdf"
 			(at 93.98 71.12 0)
 			(hide yes)
 			(show_name no)
@@ -1634,7 +1634,7 @@
 				)
 			)
 		)
-		(property "Description" "Single 40 V rail-to-rail in/out op-amp, 4.5 MHz, SOT-23-5"
+		(property "Description" "Single 36V, Precision, Rail-to-Rail Input/Output, Low Offset Voltage, Operational Amplifier, SOT-23"
 			(at 93.98 71.12 0)
 			(hide yes)
 			(show_name no)
@@ -1823,7 +1823,7 @@
 				)
 			)
 		)
-		(property "Description" "4.7 kOhm 1% 1/16 W thick film, 0402"
+		(property "Description" "Resistor"
 			(at 54.61 68.58 0)
 			(hide yes)
 			(show_name no)
@@ -1927,7 +1927,7 @@
 				)
 			)
 		)
-		(property "Description" "40.2 kOhm 1% 1/16 W thick film, 0402"
+		(property "Description" "Resistor"
 			(at 101.6 80.01 0)
 			(hide yes)
 			(show_name no)

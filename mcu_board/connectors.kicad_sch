@@ -3812,6 +3812,12 @@
 		(uuid "00718076-1ed9-43fe-ab6d-80e2168cbe77")
 	)
 	(junction
+		(at 62.23 161.29)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "00f7e13b-9673-48d1-a9c3-13287ec1d0be")
+	)
+	(junction
 		(at 130.81 66.04)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -3848,12 +3854,6 @@
 		(uuid "54141fb5-fbe3-438f-9611-ffb89112e2b9")
 	)
 	(junction
-		(at 62.23 153.67)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "57eb8dfc-6260-4ba7-8999-82517824717e")
-	)
-	(junction
 		(at 128.27 71.12)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -3878,16 +3878,16 @@
 		(uuid "75ef34c7-1365-447b-8272-6777ba667da4")
 	)
 	(junction
-		(at 62.23 161.29)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "7a6e17a8-bd81-4a58-a00e-a17db40a20ab")
-	)
-	(junction
 		(at 133.35 60.96)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "7ff67cbc-e473-4ee5-a38a-789f7a060dce")
+	)
+	(junction
+		(at 62.23 153.67)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "8187849e-dc1f-4ab4-8198-ad8c9652b58c")
 	)
 	(junction
 		(at 64.77 113.03)
@@ -4151,6 +4151,16 @@
 	)
 	(wire
 		(pts
+			(xy 62.23 161.29) (xy 71.12 161.29)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "09f5a252-a7da-45ee-92c5-84a820cd7652")
+	)
+	(wire
+		(pts
 			(xy 64.77 107.95) (xy 64.77 113.03)
 		)
 		(stroke
@@ -4251,6 +4261,16 @@
 	)
 	(wire
 		(pts
+			(xy 62.23 161.29) (xy 59.69 161.29)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1f9c14e4-5587-4a91-b559-6f4ba3564e29")
+	)
+	(wire
+		(pts
 			(xy 128.27 71.12) (xy 139.7 71.12)
 		)
 		(stroke
@@ -4348,16 +4368,6 @@
 			(type default)
 		)
 		(uuid "2beb4523-9ebc-45b5-9af0-a16d280d6cd9")
-	)
-	(wire
-		(pts
-			(xy 59.69 153.67) (xy 62.23 153.67)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "2c21f1cb-90aa-4006-890a-2b03040d0345")
 	)
 	(wire
 		(pts
@@ -4551,16 +4561,6 @@
 	)
 	(wire
 		(pts
-			(xy 62.23 161.29) (xy 68.58 161.29)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "5e6ea6a6-a887-4377-9996-570af3ca4e79")
-	)
-	(wire
-		(pts
 			(xy 133.35 125.73) (xy 135.89 125.73)
 		)
 		(stroke
@@ -4701,7 +4701,7 @@
 	)
 	(wire
 		(pts
-			(xy 62.23 153.67) (xy 68.58 153.67)
+			(xy 62.23 153.67) (xy 71.12 153.67)
 		)
 		(stroke
 			(width 0)
@@ -4881,16 +4881,6 @@
 	)
 	(wire
 		(pts
-			(xy 62.23 161.29) (xy 59.69 161.29)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ac25b888-1a32-4922-b1f0-b4d625cd5ef0")
-	)
-	(wire
-		(pts
 			(xy 118.11 107.95) (xy 118.11 113.03)
 		)
 		(stroke
@@ -4938,6 +4928,16 @@
 			(type default)
 		)
 		(uuid "afdba6b5-fc47-402a-9264-af9fbd4f5eb6")
+	)
+	(wire
+		(pts
+			(xy 62.23 153.67) (xy 59.69 153.67)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b096949f-bb09-408b-83e2-810f0a419ab6")
 	)
 	(wire
 		(pts
@@ -5309,27 +5309,7 @@
 		)
 		(uuid "ffa693cf-1d94-4c24-98f9-cc9acac82897")
 	)
-	(label "DP"
-		(at 124.46 170.18 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "3adbbb24-a98f-4b82-88fc-1680c4291f1b")
-	)
-	(label "DM"
-		(at 124.46 172.72 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "3eeb4335-d394-4ddd-a651-c34ec48303f0")
-	)
-	(label "DM"
+	(label "DM_USB"
 		(at 104.14 172.72 180)
 		(effects
 			(font
@@ -5337,9 +5317,19 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "7b0db3e3-bfb5-43c8-b370-ca4a946f8c79")
+		(uuid "1f26cb87-3fb6-4464-b7fe-a43ee59aedd0")
 	)
-	(label "DP"
+	(label "DP_USB"
+		(at 62.23 161.29 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "3e97f9f9-0a37-4b0d-b044-aa1993764367")
+	)
+	(label "DP_USB"
 		(at 104.14 170.18 180)
 		(effects
 			(font
@@ -5347,27 +5337,37 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "7e1f4126-7226-426c-ae13-6f4ef63a40ae")
+		(uuid "5f67e6de-2b9b-4cb1-be3a-e8404b3c30af")
 	)
-	(label "DM"
-		(at 68.58 153.67 180)
+	(label "DM_USB"
+		(at 62.23 153.67 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify right bottom)
+			(justify left bottom)
 		)
-		(uuid "d2ab29f8-9b0d-49d6-9555-3fb57206a203")
+		(uuid "7357f1bd-18e3-4384-ba99-66f5ee5c7b71")
 	)
-	(label "DP"
-		(at 68.58 161.29 180)
+	(label "DP_USB"
+		(at 124.46 170.18 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify right bottom)
+			(justify left bottom)
 		)
-		(uuid "f4863f6b-3ff8-499c-82a8-ad2d9367bb5e")
+		(uuid "77549227-9221-49d8-8636-55f2cf37ed9f")
+	)
+	(label "DM_USB"
+		(at 124.46 172.72 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "81042a23-224f-40a9-ab41-aad4c4333f2d")
 	)
 	(global_label "SPI3_Tx_CS"
 		(shape input)
@@ -5755,7 +5755,7 @@
 	)
 	(global_label "DM"
 		(shape bidirectional)
-		(at 68.58 153.67 0)
+		(at 71.12 153.67 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -5765,7 +5765,7 @@
 		)
 		(uuid "a5242cf3-b9e1-4791-82eb-2271df1cff05")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 75.3979 153.67 0)
+			(at 77.9379 153.67 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5971,7 +5971,7 @@
 	)
 	(global_label "DP"
 		(shape bidirectional)
-		(at 68.58 161.29 0)
+		(at 71.12 161.29 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -5981,7 +5981,7 @@
 		)
 		(uuid "deac78d7-7c7d-43c9-a675-7b0fcb696c5f")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 75.2165 161.29 0)
+			(at 77.7565 161.29 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6143,7 +6143,7 @@
 				)
 			)
 		)
-		(property "Description" "RJ45 8P8C jack, shielded, right angle, through-hole"
+		(property "Description" "RJ connector, 8P8C (8 positions 8 connected), two LEDs, Shielded"
 			(at 50.8 105.41 0)
 			(hide yes)
 			(show_name no)
@@ -6435,7 +6435,7 @@
 				)
 			)
 		)
-		(property "Description" "Screw terminal block, 2 position, 5.08 mm, MKDSN 1,5/2-5,08"
+		(property "Description" "Generic screw terminal, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"
 			(at 76.2 20.32 0)
 			(hide yes)
 			(show_name no)
@@ -6693,7 +6693,7 @@
 				)
 			)
 		)
-		(property "Description" "SMA jack, female, 50 Ohm, vertical through-hole"
+		(property "Description" "coaxial connector (BNC, SMA, SMB, SMC, Cinch/RCA, LEMO, ...)"
 			(at 195.58 41.91 0)
 			(hide yes)
 			(show_name no)
@@ -6797,7 +6797,7 @@
 				)
 			)
 		)
-		(property "Description" "5.1 kOhm 1% 1/16 W thick film, 0402 (USB-C CC pull-down)"
+		(property "Description" "Resistor"
 			(at 95.25 156.21 0)
 			(hide yes)
 			(show_name no)
@@ -6976,7 +6976,7 @@
 				)
 			)
 		)
-		(property "Description" "USB Type-C receptacle, USB 2.0, 16-pin, top mount"
+		(property "Description" "USB 2.0-only 14P Type-C Receptacle connector"
 			(at 44.45 156.21 0)
 			(hide yes)
 			(show_name no)
@@ -7659,7 +7659,7 @@
 				)
 			)
 		)
-		(property "Description" "100 kOhm 1% 1/16 W thick film, 0402"
+		(property "Description" "Resistor"
 			(at 210.82 134.62 0)
 			(hide yes)
 			(show_name no)
@@ -7763,7 +7763,7 @@
 				)
 			)
 		)
-		(property "Description" "SMA jack, female, 50 Ohm, vertical through-hole"
+		(property "Description" "coaxial connector (BNC, SMA, SMB, SMC, Cinch/RCA, LEMO, ...)"
 			(at 195.58 26.67 0)
 			(hide yes)
 			(show_name no)
@@ -8022,7 +8022,7 @@
 				)
 			)
 		)
-		(property "Description" "SMA jack, female, 50 Ohm, vertical through-hole"
+		(property "Description" "coaxial connector (BNC, SMA, SMB, SMC, Cinch/RCA, LEMO, ...)"
 			(at 236.22 41.91 0)
 			(hide yes)
 			(show_name no)
@@ -8126,7 +8126,7 @@
 				)
 			)
 		)
-		(property "Description" "5.1 kOhm 1% 1/16 W thick film, 0402 (USB-C CC pull-down)"
+		(property "Description" "Resistor"
 			(at 83.82 156.21 0)
 			(hide yes)
 			(show_name no)
@@ -8230,7 +8230,7 @@
 				)
 			)
 		)
-		(property "Description" "Screw terminal block, 2 position, 5.08 mm, MKDSN 1,5/2-5,08"
+		(property "Description" "Generic screw terminal, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"
 			(at 27.94 20.32 0)
 			(hide yes)
 			(show_name no)
@@ -8411,7 +8411,7 @@
 				)
 			)
 		)
-		(property "Description" "SMA jack, female, 50 Ohm, vertical through-hole"
+		(property "Description" "coaxial connector (BNC, SMA, SMB, SMC, Cinch/RCA, LEMO, ...)"
 			(at 236.22 26.67 0)
 			(hide yes)
 			(show_name no)
@@ -8515,7 +8515,7 @@
 				)
 			)
 		)
-		(property "Description" "SMA jack, female, 50 Ohm, vertical through-hole"
+		(property "Description" "coaxial connector (BNC, SMA, SMB, SMC, Cinch/RCA, LEMO, ...)"
 			(at 130.81 149.86 0)
 			(hide yes)
 			(show_name no)
@@ -8618,7 +8618,7 @@
 				)
 			)
 		)
-		(property "Description" "Power symbol creates a global label with name \"+5V\""
+		(property "Description" "Power symbol creates a global label with name \"+15V\""
 			(at 66.04 20.32 0)
 			(hide yes)
 			(show_name no)
@@ -8697,7 +8697,7 @@
 				)
 			)
 		)
-		(property "Description" "SMA jack, female, 50 Ohm, vertical through-hole"
+		(property "Description" "coaxial connector (BNC, SMA, SMB, SMC, Cinch/RCA, LEMO, ...)"
 			(at 195.58 66.04 0)
 			(hide yes)
 			(show_name no)
@@ -8876,7 +8876,7 @@
 				)
 			)
 		)
-		(property "Description" "RJ45 8P8C jack, shielded, right angle, through-hole"
+		(property "Description" "RJ connector, 8P8C (8 positions 8 connected), two LEDs, Shielded"
 			(at 50.8 66.04 0)
 			(hide yes)
 			(show_name no)
@@ -9144,7 +9144,7 @@
 				)
 			)
 		)
-		(property "Description" "SMA jack, female, 50 Ohm, vertical through-hole"
+		(property "Description" "coaxial connector (BNC, SMA, SMB, SMC, Cinch/RCA, LEMO, ...)"
 			(at 195.58 81.28 0)
 			(hide yes)
 			(show_name no)
@@ -9246,7 +9246,7 @@
 				)
 			)
 		)
-		(property "Description" "RJ45 8P8C jack, shielded, right angle, through-hole"
+		(property "Description" "RJ connector, 8P8C (8 positions 8 connected), two LEDs, Shielded"
 			(at 104.14 105.41 0)
 			(hide yes)
 			(show_name no)
@@ -9458,7 +9458,7 @@
 				)
 			)
 		)
-		(property "Description" "1x6 male header, 2.54 mm (SWD)"
+		(property "Description" "Generic connector, single row, 01x06, script generated"
 			(at 186.69 143.51 0)
 			(hide yes)
 			(show_name no)
@@ -9726,7 +9726,7 @@
 				)
 			)
 		)
-		(property "Description" "RJ45 8P8C jack, shielded, right angle, through-hole"
+		(property "Description" "RJ connector, 8P8C (8 positions 8 connected), two LEDs, Shielded"
 			(at 104.14 66.04 0)
 			(hide yes)
 			(show_name no)
@@ -10017,7 +10017,7 @@
 				)
 			)
 		)
-		(property "Description" "10 kOhm 1% 1/16 W thick film, 0402"
+		(property "Description" "Resistor"
 			(at 229.87 143.51 0)
 			(hide yes)
 			(show_name no)
@@ -10430,7 +10430,7 @@
 				)
 			)
 		)
-		(property "Description" "SMA jack, female, 50 Ohm, vertical through-hole"
+		(property "Description" "coaxial connector (BNC, SMA, SMB, SMC, Cinch/RCA, LEMO, ...)"
 			(at 236.22 81.28 0)
 			(hide yes)
 			(show_name no)
@@ -10611,7 +10611,7 @@
 				)
 			)
 		)
-		(property "Description" "SMA jack, female, 50 Ohm, vertical through-hole"
+		(property "Description" "coaxial connector (BNC, SMA, SMB, SMC, Cinch/RCA, LEMO, ...)"
 			(at 236.22 66.04 0)
 			(hide yes)
 			(show_name no)
@@ -10921,7 +10921,7 @@
 				)
 			)
 		)
-		(property "Description" "USB D+/D- and VBUS ESD protection (place next to J14)"
+		(property "Description" "Very low capacitance ESD protection diode, 2 data-line, SOT-23-6"
 			(at 114.3 170.18 0)
 			(hide yes)
 			(show_name no)

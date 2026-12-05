@@ -3359,7 +3359,7 @@
 				)
 			)
 		)
-		(property "Description" "150 Ohm 1% 1/16 W thick film, 0402 (ADC input RC)"
+		(property "Description" "Resistor"
 			(at 120.65 200.66 0)
 			(hide yes)
 			(show_name no)
@@ -3460,7 +3460,7 @@
 				)
 			)
 		)
-		(property "Description" "150 Ohm 1% 1/16 W thick film, 0402 (ADC input RC)"
+		(property "Description" "Resistor"
 			(at 120.65 154.94 0)
 			(hide yes)
 			(show_name no)
@@ -3561,7 +3561,7 @@
 				)
 			)
 		)
-		(property "Description" "150 Ohm 1% 1/16 W thick film, 0402 (ADC input RC)"
+		(property "Description" "Resistor"
 			(at 120.65 149.86 0)
 			(hide yes)
 			(show_name no)
@@ -3829,7 +3829,7 @@
 				)
 			)
 		)
-		(property "Description" "150 Ohm 1% 1/16 W thick film, 0402 (ADC input RC)"
+		(property "Description" "Resistor"
 			(at 120.65 53.34 0)
 			(hide yes)
 			(show_name no)
@@ -4100,7 +4100,7 @@
 				)
 			)
 		)
-		(property "Description" "Power symbol creates a global label with name \"GND\""
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
 			(at 175.26 144.78 0)
 			(hide yes)
 			(show_name no)
@@ -4706,7 +4706,7 @@
 				)
 			)
 		)
-		(property "Description" "Power symbol creates a global label with name \"GND\""
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
 			(at 193.04 58.42 0)
 			(hide yes)
 			(show_name no)
@@ -5222,7 +5222,7 @@
 				)
 			)
 		)
-		(property "Description" "Power symbol creates a global label with name \"GND\""
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
 			(at 182.88 58.42 0)
 			(hide yes)
 			(show_name no)
@@ -5390,7 +5390,7 @@
 				)
 			)
 		)
-		(property "Description" "150 Ohm 1% 1/16 W thick film, 0402 (ADC input RC)"
+		(property "Description" "Resistor"
 			(at 120.65 48.26 0)
 			(hide yes)
 			(show_name no)
@@ -5492,7 +5492,7 @@
 				)
 			)
 		)
-		(property "Description" "Power symbol creates a global label with name \"GND\""
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
 			(at 203.2 86.36 0)
 			(hide yes)
 			(show_name no)
@@ -5749,7 +5749,7 @@
 				)
 			)
 		)
-		(property "Description" "Power symbol creates a global label with name \"GND\""
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
 			(at 99.06 160.02 0)
 			(hide yes)
 			(show_name no)
@@ -6355,7 +6355,7 @@
 				)
 			)
 		)
-		(property "Description" "Power symbol creates a global label with name \"GND\""
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
 			(at 200.66 144.78 0)
 			(hide yes)
 			(show_name no)
@@ -6432,7 +6432,7 @@
 				)
 			)
 		)
-		(property "Description" "Power symbol creates a global label with name \"GND\""
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
 			(at 200.66 118.11 0)
 			(hide yes)
 			(show_name no)
@@ -6509,7 +6509,7 @@
 				)
 			)
 		)
-		(property "Description" "Power symbol creates a global label with name \"GND\""
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
 			(at 99.06 58.42 0)
 			(hide yes)
 			(show_name no)
@@ -6676,7 +6676,7 @@
 				)
 			)
 		)
-		(property "Description" "Power symbol creates a global label with name \"GND\""
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
 			(at 187.96 118.11 0)
 			(hide yes)
 			(show_name no)
@@ -6923,7 +6923,7 @@
 				)
 			)
 		)
-		(property "Description" "Fully differential amplifier, VSSOP-8"
+		(property "Description" "Very Low Power, Negative Rail Input, Rail to Rail Output, Fully Differential Amplifier, VSSOP-8"
 			(at 101.6 50.8 0)
 			(hide yes)
 			(show_name no)
@@ -7546,7 +7546,7 @@
 				)
 			)
 		)
-		(property "Description" "Power symbol creates a global label with name \"GND\""
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
 			(at 175.26 118.11 0)
 			(hide yes)
 			(show_name no)
@@ -7792,7 +7792,7 @@
 				)
 			)
 		)
-		(property "Description" "Power symbol creates a global label with name \"GND\""
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
 			(at 213.36 144.78 0)
 			(hide yes)
 			(show_name no)
@@ -8566,7 +8566,7 @@
 				)
 			)
 		)
-		(property "Description" "150 Ohm 1% 1/16 W thick film, 0402 (ADC input RC)"
+		(property "Description" "Resistor"
 			(at 120.65 99.06 0)
 			(hide yes)
 			(show_name no)
@@ -8667,7 +8667,7 @@
 				)
 			)
 		)
-		(property "Description" "150 Ohm 1% 1/16 W thick film, 0402 (ADC input RC)"
+		(property "Description" "Resistor"
 			(at 120.65 104.14 0)
 			(hide yes)
 			(show_name no)
@@ -8770,7 +8770,7 @@
 				)
 			)
 		)
-		(property "Description" "Fully differential amplifier, VSSOP-8"
+		(property "Description" "Very Low Power, Negative Rail Input, Rail to Rail Output, Fully Differential Amplifier, VSSOP-8"
 			(at 101.6 152.4 0)
 			(hide yes)
 			(show_name no)
@@ -9513,7 +9513,7 @@
 				)
 			)
 		)
-		(property "Description" "Power symbol creates a global label with name \"GND\""
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
 			(at 99.06 109.22 0)
 			(hide yes)
 			(show_name no)
@@ -9591,7 +9591,7 @@
 				)
 			)
 		)
-		(property "Description" "Fully differential amplifier, VSSOP-8"
+		(property "Description" "Very Low Power, Negative Rail Input, Rail to Rail Output, Fully Differential Amplifier, VSSOP-8"
 			(at 101.6 101.6 0)
 			(hide yes)
 			(show_name no)
@@ -9971,7 +9971,7 @@
 				)
 			)
 		)
-		(property "Description" "150 Ohm 1% 1/16 W thick film, 0402 (ADC input RC)"
+		(property "Description" "Resistor"
 			(at 120.65 205.74 0)
 			(hide yes)
 			(show_name no)
@@ -10347,7 +10347,7 @@
 				)
 			)
 		)
-		(property "Description" "Power symbol creates a global label with name \"GND\""
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
 			(at 182.88 86.36 0)
 			(hide yes)
 			(show_name no)
@@ -10776,7 +10776,7 @@
 				)
 			)
 		)
-		(property "Description" "Fully differential amplifier, VSSOP-8"
+		(property "Description" "Very Low Power, Negative Rail Input, Rail to Rail Output, Fully Differential Amplifier, VSSOP-8"
 			(at 101.6 203.2 0)
 			(hide yes)
 			(show_name no)
@@ -11245,7 +11245,7 @@
 				)
 			)
 		)
-		(property "Description" "Power symbol creates a global label with name \"GND\""
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
 			(at 187.96 144.78 0)
 			(hide yes)
 			(show_name no)
@@ -11412,7 +11412,7 @@
 				)
 			)
 		)
-		(property "Description" "Power symbol creates a global label with name \"GND\""
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
 			(at 213.36 118.11 0)
 			(hide yes)
 			(show_name no)
@@ -11673,7 +11673,7 @@
 				)
 			)
 		)
-		(property "Description" "Power symbol creates a global label with name \"GND\""
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
 			(at 99.06 210.82 0)
 			(hide yes)
 			(show_name no)
