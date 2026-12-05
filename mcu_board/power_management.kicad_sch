@@ -3160,7 +3160,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "0c0df0dd-41ce-4b95-831f-41d4940152bd")
-		(property "Reference" "#PWR057"
+		(property "Reference" "#PWR044"
 			(at 38.1 38.1 0)
 			(hide yes)
 			(show_name no)
@@ -3220,7 +3220,7 @@
 		(instances
 			(project "mcu_board"
 				(path "/614cb34c-16bf-4948-a31d-763be58d1530/fd10d06f-d446-4e5b-ad41-194d9d184969"
-					(reference "#PWR057")
+					(reference "#PWR044")
 					(unit 1)
 				)
 			)
@@ -3237,7 +3237,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "0da79941-fb7d-4b2f-9db7-7b54cf0c5a0a")
-		(property "Reference" "C16"
+		(property "Reference" "C17"
 			(at 133.858 121.92 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3323,7 +3323,7 @@
 		(instances
 			(project "mcu_board"
 				(path "/614cb34c-16bf-4948-a31d-763be58d1530/fd10d06f-d446-4e5b-ad41-194d9d184969"
-					(reference "C16")
+					(reference "C17")
 					(unit 1)
 				)
 			)
@@ -3341,7 +3341,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "0ec299e0-f699-4635-b28d-ceae7076a074")
-		(property "Reference" "#PWR055"
+		(property "Reference" "#PWR045"
 			(at 100.33 38.1 0)
 			(hide yes)
 			(show_name no)
@@ -3401,7 +3401,7 @@
 		(instances
 			(project "mcu_board"
 				(path "/614cb34c-16bf-4948-a31d-763be58d1530/fd10d06f-d446-4e5b-ad41-194d9d184969"
-					(reference "#PWR055")
+					(reference "#PWR045")
 					(unit 1)
 				)
 			)
@@ -3419,7 +3419,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "112760a6-638f-4ef5-a093-ba2887e60d9c")
-		(property "Reference" "#PWR045"
+		(property "Reference" "#PWR062"
 			(at 55.88 167.64 0)
 			(hide yes)
 			(show_name no)
@@ -3479,7 +3479,7 @@
 		(instances
 			(project "mcu_board"
 				(path "/614cb34c-16bf-4948-a31d-763be58d1530/fd10d06f-d446-4e5b-ad41-194d9d184969"
-					(reference "#PWR045")
+					(reference "#PWR062")
 					(unit 1)
 				)
 			)
@@ -3497,7 +3497,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "11d2168d-d5aa-4855-ae1a-ce2b9c25f26d")
-		(property "Reference" "#PWR040"
+		(property "Reference" "#PWR056"
 			(at 31.75 129.54 0)
 			(hide yes)
 			(show_name no)
@@ -3557,7 +3557,7 @@
 		(instances
 			(project "mcu_board"
 				(path "/614cb34c-16bf-4948-a31d-763be58d1530/fd10d06f-d446-4e5b-ad41-194d9d184969"
-					(reference "#PWR040")
+					(reference "#PWR056")
 					(unit 1)
 				)
 			)
@@ -3575,7 +3575,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "19f19508-9417-47a5-8a1c-c008853df99f")
-		(property "Reference" "#PWR034"
+		(property "Reference" "#PWR053"
 			(at 171.45 97.79 0)
 			(hide yes)
 			(show_name no)
@@ -3635,7 +3635,7 @@
 		(instances
 			(project "mcu_board"
 				(path "/614cb34c-16bf-4948-a31d-763be58d1530/fd10d06f-d446-4e5b-ad41-194d9d184969"
-					(reference "#PWR034")
+					(reference "#PWR053")
 					(unit 1)
 				)
 			)
@@ -3653,7 +3653,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "1e371cea-2252-4635-a6fb-5286471c8b37")
-		(property "Reference" "#PWR042"
+		(property "Reference" "#PWR059"
 			(at 31.75 152.4 0)
 			(hide yes)
 			(show_name no)
@@ -3713,7 +3713,7 @@
 		(instances
 			(project "mcu_board"
 				(path "/614cb34c-16bf-4948-a31d-763be58d1530/fd10d06f-d446-4e5b-ad41-194d9d184969"
-					(reference "#PWR042")
+					(reference "#PWR059")
 					(unit 1)
 				)
 			)
@@ -3937,7 +3937,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "2ed361f8-722c-445d-b0c7-5da01b77c51f")
-		(property "Reference" "#PWR043"
+		(property "Reference" "#PWR060"
 			(at 43.18 152.4 0)
 			(hide yes)
 			(show_name no)
@@ -3997,7 +3997,7 @@
 		(instances
 			(project "mcu_board"
 				(path "/614cb34c-16bf-4948-a31d-763be58d1530/fd10d06f-d446-4e5b-ad41-194d9d184969"
-					(reference "#PWR043")
+					(reference "#PWR060")
 					(unit 1)
 				)
 			)
@@ -4015,7 +4015,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "2ed3a83d-0621-4924-bfda-6c147f977c01")
-		(property "Reference" "#PWR046"
+		(property "Reference" "#PWR063"
 			(at 71.12 180.34 0)
 			(hide yes)
 			(show_name no)
@@ -4075,7 +4075,7 @@
 		(instances
 			(project "mcu_board"
 				(path "/614cb34c-16bf-4948-a31d-763be58d1530/fd10d06f-d446-4e5b-ad41-194d9d184969"
-					(reference "#PWR046")
+					(reference "#PWR063")
 					(unit 1)
 				)
 			)
@@ -4093,7 +4093,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "337b786b-3ff7-4aef-837c-0ae3bc25e652")
-		(property "Reference" "#PWR058"
+		(property "Reference" "#PWR049"
 			(at 40.64 80.01 0)
 			(hide yes)
 			(show_name no)
@@ -4153,7 +4153,7 @@
 		(instances
 			(project "mcu_board"
 				(path "/614cb34c-16bf-4948-a31d-763be58d1530/fd10d06f-d446-4e5b-ad41-194d9d184969"
-					(reference "#PWR058")
+					(reference "#PWR049")
 					(unit 1)
 				)
 			)
@@ -4170,7 +4170,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "3c7ebfec-5d4e-4522-8fc8-bfd28f4f30df")
-		(property "Reference" "#PWR044"
+		(property "Reference" "#PWR061"
 			(at 133.35 161.29 0)
 			(hide yes)
 			(show_name no)
@@ -4230,7 +4230,7 @@
 		(instances
 			(project "mcu_board"
 				(path "/614cb34c-16bf-4948-a31d-763be58d1530/fd10d06f-d446-4e5b-ad41-194d9d184969"
-					(reference "#PWR044")
+					(reference "#PWR061")
 					(unit 1)
 				)
 			)
@@ -4248,7 +4248,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "3f097f72-89ba-4924-ae28-d60679b01fa4")
-		(property "Reference" "C10"
+		(property "Reference" "C11"
 			(at 52.07 40.6399 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4334,7 +4334,7 @@
 		(instances
 			(project "mcu_board"
 				(path "/614cb34c-16bf-4948-a31d-763be58d1530/fd10d06f-d446-4e5b-ad41-194d9d184969"
-					(reference "C10")
+					(reference "C11")
 					(unit 1)
 				)
 			)
@@ -4352,7 +4352,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "3f183657-8cb6-4a1b-872e-7035dae5e819")
-		(property "Reference" "#PWR029"
+		(property "Reference" "#PWR046"
 			(at 48.26 52.07 0)
 			(hide yes)
 			(show_name no)
@@ -4412,7 +4412,7 @@
 		(instances
 			(project "mcu_board"
 				(path "/614cb34c-16bf-4948-a31d-763be58d1530/fd10d06f-d446-4e5b-ad41-194d9d184969"
-					(reference "#PWR029")
+					(reference "#PWR046")
 					(unit 1)
 				)
 			)
@@ -4430,7 +4430,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "426721b5-2ce6-41e2-b323-da4742a8f508")
-		(property "Reference" "R11"
+		(property "Reference" "R16"
 			(at 120.65 173.9899 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4516,7 +4516,7 @@
 		(instances
 			(project "mcu_board"
 				(path "/614cb34c-16bf-4948-a31d-763be58d1530/fd10d06f-d446-4e5b-ad41-194d9d184969"
-					(reference "R11")
+					(reference "R16")
 					(unit 1)
 				)
 			)
@@ -4534,7 +4534,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "43e2d7ca-4528-4164-b648-acd7bd7a0598")
-		(property "Reference" "C14"
+		(property "Reference" "C15"
 			(at 175.26 86.3599 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4620,7 +4620,7 @@
 		(instances
 			(project "mcu_board"
 				(path "/614cb34c-16bf-4948-a31d-763be58d1530/fd10d06f-d446-4e5b-ad41-194d9d184969"
-					(reference "C14")
+					(reference "C15")
 					(unit 1)
 				)
 			)
@@ -4637,7 +4637,7 @@
 		(in_pos_files yes)
 		(dnp yes)
 		(uuid "4a4f5728-3e03-43c3-8238-122c696e71b7")
-		(property "Reference" "C26"
+		(property "Reference" "C27"
 			(at 132.08 168.9099 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4681,7 +4681,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "1.4 pF +/-0.05 pF 50 V C0G MLCC, 0402"
 			(at 128.27 170.18 0)
 			(hide yes)
 			(show_name no)
@@ -4702,6 +4702,28 @@
 				)
 			)
 		)
+		(property "MPN" "GJM1555C1H1R4WB01D"
+			(at 128.27 170.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Murata Electronics"
+			(at 128.27 170.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "74da376b-06b9-425b-b7c5-a4464b49ecc4")
 		)
@@ -4711,7 +4733,7 @@
 		(instances
 			(project "mcu_board"
 				(path "/614cb34c-16bf-4948-a31d-763be58d1530/fd10d06f-d446-4e5b-ad41-194d9d184969"
-					(reference "C26")
+					(reference "C27")
 					(unit 1)
 				)
 			)
@@ -4729,7 +4751,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "4b407275-1f83-4e4c-92fe-351ab4035855")
-		(property "Reference" "#PWR048"
+		(property "Reference" "#PWR065"
 			(at 99.06 181.61 0)
 			(hide yes)
 			(show_name no)
@@ -4789,7 +4811,7 @@
 		(instances
 			(project "mcu_board"
 				(path "/614cb34c-16bf-4948-a31d-763be58d1530/fd10d06f-d446-4e5b-ad41-194d9d184969"
-					(reference "#PWR048")
+					(reference "#PWR065")
 					(unit 1)
 				)
 			)
@@ -4807,7 +4829,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "54c56aa0-a4ea-4238-bab9-f8afee15c486")
-		(property "Reference" "R10"
+		(property "Reference" "R15"
 			(at 135.89 149.8599 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4893,7 +4915,7 @@
 		(instances
 			(project "mcu_board"
 				(path "/614cb34c-16bf-4948-a31d-763be58d1530/fd10d06f-d446-4e5b-ad41-194d9d184969"
-					(reference "R10")
+					(reference "R15")
 					(unit 1)
 				)
 			)
@@ -4911,7 +4933,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "565befd7-1d73-4a03-9138-6959617bb211")
-		(property "Reference" "#PWR047"
+		(property "Reference" "#PWR064"
 			(at 90.17 181.61 0)
 			(hide yes)
 			(show_name no)
@@ -4971,7 +4993,7 @@
 		(instances
 			(project "mcu_board"
 				(path "/614cb34c-16bf-4948-a31d-763be58d1530/fd10d06f-d446-4e5b-ad41-194d9d184969"
-					(reference "#PWR047")
+					(reference "#PWR064")
 					(unit 1)
 				)
 			)
@@ -4989,7 +5011,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "593f1032-47c8-4852-9792-3d6d11d94185")
-		(property "Reference" "C17"
+		(property "Reference" "C18"
 			(at 144.78 121.92 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5075,7 +5097,7 @@
 		(instances
 			(project "mcu_board"
 				(path "/614cb34c-16bf-4948-a31d-763be58d1530/fd10d06f-d446-4e5b-ad41-194d9d184969"
-					(reference "C17")
+					(reference "C18")
 					(unit 1)
 				)
 			)
@@ -5093,7 +5115,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "5c047632-0ac6-4cb6-82c8-80f83ee94cf0")
-		(property "Reference" "#PWR059"
+		(property "Reference" "#PWR055"
 			(at 160.02 119.38 0)
 			(hide yes)
 			(show_name no)
@@ -5153,7 +5175,7 @@
 		(instances
 			(project "mcu_board"
 				(path "/614cb34c-16bf-4948-a31d-763be58d1530/fd10d06f-d446-4e5b-ad41-194d9d184969"
-					(reference "#PWR059")
+					(reference "#PWR055")
 					(unit 1)
 				)
 			)
@@ -5249,7 +5271,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "678f04bf-b1fc-48a7-a571-3fa09c9c2d80")
-		(property "Reference" "C19"
+		(property "Reference" "C20"
 			(at 163.83 121.92 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5335,7 +5357,7 @@
 		(instances
 			(project "mcu_board"
 				(path "/614cb34c-16bf-4948-a31d-763be58d1530/fd10d06f-d446-4e5b-ad41-194d9d184969"
-					(reference "C19")
+					(reference "C20")
 					(unit 1)
 				)
 			)
@@ -5353,7 +5375,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "6d81aaf1-b635-433d-b9ff-07dba7d6f7a7")
-		(property "Reference" "C21"
+		(property "Reference" "C22"
 			(at 46.99 140.9699 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5439,7 +5461,7 @@
 		(instances
 			(project "mcu_board"
 				(path "/614cb34c-16bf-4948-a31d-763be58d1530/fd10d06f-d446-4e5b-ad41-194d9d184969"
-					(reference "C21")
+					(reference "C22")
 					(unit 1)
 				)
 			)
@@ -5457,7 +5479,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "7dcdc299-a905-4d16-a022-2d8a690821b9")
-		(property "Reference" "#PWR049"
+		(property "Reference" "#PWR066"
 			(at 121.92 185.42 0)
 			(hide yes)
 			(show_name no)
@@ -5517,7 +5539,7 @@
 		(instances
 			(project "mcu_board"
 				(path "/614cb34c-16bf-4948-a31d-763be58d1530/fd10d06f-d446-4e5b-ad41-194d9d184969"
-					(reference "#PWR049")
+					(reference "#PWR066")
 					(unit 1)
 				)
 			)
@@ -5535,7 +5557,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "7df7ab43-924f-4649-9751-9f942d6f3f34")
-		(property "Reference" "C24"
+		(property "Reference" "C25"
 			(at 121.92 162.5599 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5621,7 +5643,7 @@
 		(instances
 			(project "mcu_board"
 				(path "/614cb34c-16bf-4948-a31d-763be58d1530/fd10d06f-d446-4e5b-ad41-194d9d184969"
-					(reference "C24")
+					(reference "C25")
 					(unit 1)
 				)
 			)
@@ -5639,7 +5661,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "7ee80ae7-0a0c-4629-b00c-e9c716480ca2")
-		(property "Reference" "C22"
+		(property "Reference" "C23"
 			(at 73.66 140.9699 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5725,7 +5747,7 @@
 		(instances
 			(project "mcu_board"
 				(path "/614cb34c-16bf-4948-a31d-763be58d1530/fd10d06f-d446-4e5b-ad41-194d9d184969"
-					(reference "C22")
+					(reference "C23")
 					(unit 1)
 				)
 			)
@@ -5743,7 +5765,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "82070dc2-61bc-40bb-926e-744589c8fe69")
-		(property "Reference" "C25"
+		(property "Reference" "C26"
 			(at 74.93 168.9099 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5829,7 +5851,7 @@
 		(instances
 			(project "mcu_board"
 				(path "/614cb34c-16bf-4948-a31d-763be58d1530/fd10d06f-d446-4e5b-ad41-194d9d184969"
-					(reference "C25")
+					(reference "C26")
 					(unit 1)
 				)
 			)
@@ -5847,7 +5869,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "88f98610-6190-4f5a-bbc9-32635c518d92")
-		(property "Reference" "R9"
+		(property "Reference" "R14"
 			(at 135.89 139.6999 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5933,7 +5955,7 @@
 		(instances
 			(project "mcu_board"
 				(path "/614cb34c-16bf-4948-a31d-763be58d1530/fd10d06f-d446-4e5b-ad41-194d9d184969"
-					(reference "R9")
+					(reference "R14")
 					(unit 1)
 				)
 			)
@@ -5951,7 +5973,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "8c0a353a-f6fa-48d1-9b02-8cd6d31088f3")
-		(property "Reference" "C12"
+		(property "Reference" "C13"
 			(at 87.63 82.5499 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6037,7 +6059,7 @@
 		(instances
 			(project "mcu_board"
 				(path "/614cb34c-16bf-4948-a31d-763be58d1530/fd10d06f-d446-4e5b-ad41-194d9d184969"
-					(reference "C12")
+					(reference "C13")
 					(unit 1)
 				)
 			)
@@ -6055,7 +6077,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "94708f00-58e5-48cb-90cb-dee6e59b87e5")
-		(property "Reference" "#PWR031"
+		(property "Reference" "#PWR048"
 			(at 67.31 54.61 0)
 			(hide yes)
 			(show_name no)
@@ -6115,7 +6137,7 @@
 		(instances
 			(project "mcu_board"
 				(path "/614cb34c-16bf-4948-a31d-763be58d1530/fd10d06f-d446-4e5b-ad41-194d9d184969"
-					(reference "#PWR031")
+					(reference "#PWR048")
 					(unit 1)
 				)
 			)
@@ -6133,7 +6155,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "967eba30-ced5-41f6-bad9-5e295b486f71")
-		(property "Reference" "C20"
+		(property "Reference" "C21"
 			(at 35.56 140.9699 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6219,7 +6241,7 @@
 		(instances
 			(project "mcu_board"
 				(path "/614cb34c-16bf-4948-a31d-763be58d1530/fd10d06f-d446-4e5b-ad41-194d9d184969"
-					(reference "C20")
+					(reference "C21")
 					(unit 1)
 				)
 			)
@@ -6237,7 +6259,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "98ee67f3-2dd3-4e1b-903b-b4c24a386479")
-		(property "Reference" "#PWR054"
+		(property "Reference" "#PWR050"
 			(at 171.45 80.01 0)
 			(hide yes)
 			(show_name no)
@@ -6297,7 +6319,7 @@
 		(instances
 			(project "mcu_board"
 				(path "/614cb34c-16bf-4948-a31d-763be58d1530/fd10d06f-d446-4e5b-ad41-194d9d184969"
-					(reference "#PWR054")
+					(reference "#PWR050")
 					(unit 1)
 				)
 			)
@@ -6753,7 +6775,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "ba4598f7-6295-499f-8f54-99991afe8a2a")
-		(property "Reference" "R5"
+		(property "Reference" "R12"
 			(at 72.39 82.5499 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6839,7 +6861,7 @@
 		(instances
 			(project "mcu_board"
 				(path "/614cb34c-16bf-4948-a31d-763be58d1530/fd10d06f-d446-4e5b-ad41-194d9d184969"
-					(reference "R5")
+					(reference "R12")
 					(unit 1)
 				)
 			)
@@ -6857,7 +6879,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "bad4b52a-7d36-47e6-9bf1-26ca195ee4cf")
-		(property "Reference" "R8"
+		(property "Reference" "R13"
 			(at 124.46 130.81 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6941,7 +6963,7 @@
 		(instances
 			(project "mcu_board"
 				(path "/614cb34c-16bf-4948-a31d-763be58d1530/fd10d06f-d446-4e5b-ad41-194d9d184969"
-					(reference "R8")
+					(reference "R13")
 					(unit 1)
 				)
 			)
@@ -6959,7 +6981,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "bbf4dca0-435a-4378-b6e9-214c5361ff8d")
-		(property "Reference" "#PWR032"
+		(property "Reference" "#PWR051"
 			(at 83.82 93.98 0)
 			(hide yes)
 			(show_name no)
@@ -7019,7 +7041,7 @@
 		(instances
 			(project "mcu_board"
 				(path "/614cb34c-16bf-4948-a31d-763be58d1530/fd10d06f-d446-4e5b-ad41-194d9d184969"
-					(reference "#PWR032")
+					(reference "#PWR051")
 					(unit 1)
 				)
 			)
@@ -7037,7 +7059,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "bf3cde64-63b9-42e6-80fe-dd01184af928")
-		(property "Reference" "U3"
+		(property "Reference" "U4"
 			(at 67.31 31.75 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7130,7 +7152,7 @@
 		(instances
 			(project "mcu_board"
 				(path "/614cb34c-16bf-4948-a31d-763be58d1530/fd10d06f-d446-4e5b-ad41-194d9d184969"
-					(reference "U3")
+					(reference "U4")
 					(unit 1)
 				)
 			)
@@ -7226,7 +7248,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "c340e413-d28e-4339-8735-f4af95ce55d8")
-		(property "Reference" "#PWR056"
+		(property "Reference" "#PWR058"
 			(at 22.86 137.16 0)
 			(hide yes)
 			(show_name no)
@@ -7286,7 +7308,7 @@
 		(instances
 			(project "mcu_board"
 				(path "/614cb34c-16bf-4948-a31d-763be58d1530/fd10d06f-d446-4e5b-ad41-194d9d184969"
-					(reference "#PWR056")
+					(reference "#PWR058")
 					(unit 1)
 				)
 			)
@@ -7304,7 +7326,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "ca307ed0-1455-48f9-a1bd-47a26d73229c")
-		(property "Reference" "C11"
+		(property "Reference" "C12"
 			(at 86.36 40.6399 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7390,7 +7412,7 @@
 		(instances
 			(project "mcu_board"
 				(path "/614cb34c-16bf-4948-a31d-763be58d1530/fd10d06f-d446-4e5b-ad41-194d9d184969"
-					(reference "C11")
+					(reference "C12")
 					(unit 1)
 				)
 			)
@@ -7408,7 +7430,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "cbecd83b-fb1c-49fd-8e7b-0a2ff10b934e")
-		(property "Reference" "#PWR041"
+		(property "Reference" "#PWR057"
 			(at 160.02 133.35 0)
 			(hide yes)
 			(show_name no)
@@ -7468,7 +7490,7 @@
 		(instances
 			(project "mcu_board"
 				(path "/614cb34c-16bf-4948-a31d-763be58d1530/fd10d06f-d446-4e5b-ad41-194d9d184969"
-					(reference "#PWR041")
+					(reference "#PWR057")
 					(unit 1)
 				)
 			)
@@ -7486,7 +7508,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "d2e76200-59b0-48ad-8f3c-d703a459b828")
-		(property "Reference" "U4"
+		(property "Reference" "U5"
 			(at 121.92 72.39 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7584,7 +7606,7 @@
 		(instances
 			(project "mcu_board"
 				(path "/614cb34c-16bf-4948-a31d-763be58d1530/fd10d06f-d446-4e5b-ad41-194d9d184969"
-					(reference "U4")
+					(reference "U5")
 					(unit 1)
 				)
 			)
@@ -7602,7 +7624,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "db25a8bf-06bb-401b-a73f-71c35d8d78ed")
-		(property "Reference" "C23"
+		(property "Reference" "C24"
 			(at 59.69 156.2099 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7688,7 +7710,7 @@
 		(instances
 			(project "mcu_board"
 				(path "/614cb34c-16bf-4948-a31d-763be58d1530/fd10d06f-d446-4e5b-ad41-194d9d184969"
-					(reference "C23")
+					(reference "C24")
 					(unit 1)
 				)
 			)
@@ -7706,7 +7728,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "e32cb629-1b50-455d-9bf7-3706541d41c5")
-		(property "Reference" "C15"
+		(property "Reference" "C16"
 			(at 124.46 121.92 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7792,7 +7814,7 @@
 		(instances
 			(project "mcu_board"
 				(path "/614cb34c-16bf-4948-a31d-763be58d1530/fd10d06f-d446-4e5b-ad41-194d9d184969"
-					(reference "C15")
+					(reference "C16")
 					(unit 1)
 				)
 			)
@@ -7809,7 +7831,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "e3d6bd2e-11c8-45c5-b46a-cd7828920ccb")
-		(property "Reference" "C18"
+		(property "Reference" "C19"
 			(at 153.67 121.92 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7895,7 +7917,7 @@
 		(instances
 			(project "mcu_board"
 				(path "/614cb34c-16bf-4948-a31d-763be58d1530/fd10d06f-d446-4e5b-ad41-194d9d184969"
-					(reference "C18")
+					(reference "C19")
 					(unit 1)
 				)
 			)
@@ -7913,7 +7935,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "e68dfb0a-451e-45af-aee7-2901629d8946")
-		(property "Reference" "#PWR033"
+		(property "Reference" "#PWR052"
 			(at 160.02 97.79 0)
 			(hide yes)
 			(show_name no)
@@ -7973,7 +7995,7 @@
 		(instances
 			(project "mcu_board"
 				(path "/614cb34c-16bf-4948-a31d-763be58d1530/fd10d06f-d446-4e5b-ad41-194d9d184969"
-					(reference "#PWR033")
+					(reference "#PWR052")
 					(unit 1)
 				)
 			)
@@ -7991,7 +8013,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "edf26375-63d7-48e7-81c5-3ebd9ce61147")
-		(property "Reference" "#PWR035"
+		(property "Reference" "#PWR054"
 			(at 142.24 101.6 0)
 			(hide yes)
 			(show_name no)
@@ -8051,7 +8073,7 @@
 		(instances
 			(project "mcu_board"
 				(path "/614cb34c-16bf-4948-a31d-763be58d1530/fd10d06f-d446-4e5b-ad41-194d9d184969"
-					(reference "#PWR035")
+					(reference "#PWR054")
 					(unit 1)
 				)
 			)
@@ -8069,7 +8091,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "f4cc761d-3a98-44b0-a876-f0bc5090260d")
-		(property "Reference" "C13"
+		(property "Reference" "C14"
 			(at 163.83 86.3599 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8155,7 +8177,7 @@
 		(instances
 			(project "mcu_board"
 				(path "/614cb34c-16bf-4948-a31d-763be58d1530/fd10d06f-d446-4e5b-ad41-194d9d184969"
-					(reference "C13")
+					(reference "C14")
 					(unit 1)
 				)
 			)
@@ -8173,7 +8195,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "f83096fb-e4ac-4f03-a657-01216c21c94c")
-		(property "Reference" "#PWR030"
+		(property "Reference" "#PWR047"
 			(at 82.55 52.07 0)
 			(hide yes)
 			(show_name no)
@@ -8233,7 +8255,7 @@
 		(instances
 			(project "mcu_board"
 				(path "/614cb34c-16bf-4948-a31d-763be58d1530/fd10d06f-d446-4e5b-ad41-194d9d184969"
-					(reference "#PWR030")
+					(reference "#PWR047")
 					(unit 1)
 				)
 			)
