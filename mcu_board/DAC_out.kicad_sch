@@ -300,9 +300,9 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Simulation_SPICE:OPAMP"
+		(symbol "Amplifier_Operational:OPA197xDBV"
 			(pin_names
-				(offset 0.254)
+				(offset 0.127)
 			)
 			(exclude_from_sim no)
 			(in_bom yes)
@@ -310,7 +310,7 @@
 			(in_pos_files yes)
 			(duplicate_pin_numbers_are_jumpers no)
 			(property "Reference" "U"
-				(at 3.81 3.175 0)
+				(at -1.27 6.35 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
@@ -320,8 +320,8 @@
 					(justify left)
 				)
 			)
-			(property "Value" "${SIM.PARAMS}"
-				(at 3.81 -3.175 0)
+			(property "Value" "OPA197xDBV"
+				(at -1.27 3.81 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
@@ -331,52 +331,8 @@
 					(justify left)
 				)
 			)
-			(property "Footprint" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" "https://ngspice.sourceforge.io/docs/ngspice-html-manual/manual.xhtml#sec__SUBCKT_Subcircuits"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "Operational amplifier, single"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Sim.Pins" "1=in+ 2=in- 3=vcc 4=vee 5=out"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Sim.Device" "SUBCKT"
-				(at 0 0 0)
+			(property "Footprint" "Package_TO_SOT_SMD:SOT-23-5"
+				(at -2.54 -5.08 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(hide yes)
@@ -387,7 +343,18 @@
 					(justify left)
 				)
 			)
-			(property "Sim.Library" "${KICAD9_SYMBOL_DIR}/Simulation_SPICE.sp"
+			(property "Datasheet" "http://www.ti.com/lit/ds/symlink/opa197.pdf"
+				(at 0 5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Single 36V, Precision, Rail-to-Rail Input/Output, Low Offset Voltage, Operational Amplifier, SOT-23"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -398,7 +365,7 @@
 					)
 				)
 			)
-			(property "Sim.Name" "kicad_builtin_opamp"
+			(property "ki_keywords" "single opamp rtor"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -409,7 +376,7 @@
 					)
 				)
 			)
-			(property "ki_keywords" "simulation"
+			(property "ki_fp_filters" "SOT?23*"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -420,10 +387,10 @@
 					)
 				)
 			)
-			(symbol "OPAMP_0_1"
+			(symbol "OPA197xDBV_0_1"
 				(polyline
 					(pts
-						(xy 5.08 0) (xy -5.08 5.08) (xy -5.08 -5.08) (xy 5.08 0)
+						(xy -5.08 5.08) (xy 5.08 0) (xy -5.08 -5.08) (xy -5.08 5.08)
 					)
 					(stroke
 						(width 0.254)
@@ -433,30 +400,10 @@
 						(type background)
 					)
 				)
-			)
-			(symbol "OPAMP_1_1"
-				(pin input line
-					(at -7.62 2.54 0)
-					(length 2.54)
-					(name "+"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin input line
-					(at -7.62 -2.54 0)
-					(length 2.54)
-					(name "-"
+				(pin power_in line
+					(at -2.54 -7.62 90)
+					(length 3.81)
+					(name "V-"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -481,7 +428,7 @@
 							)
 						)
 					)
-					(number "3"
+					(number "5"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -489,24 +436,8 @@
 						)
 					)
 				)
-				(pin power_in line
-					(at -2.54 -7.62 90)
-					(length 3.81)
-					(name "V-"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "4"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
+			)
+			(symbol "OPA197xDBV_1_1"
 				(pin output line
 					(at 7.62 0 180)
 					(length 2.54)
@@ -517,7 +448,43 @@
 							)
 						)
 					)
-					(number "5"
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -7.62 2.54 0)
+					(length 2.54)
+					(name "+"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -7.62 -2.54 0)
+					(length 2.54)
+					(name "-"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1001,7 +968,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "065f0aa4-8861-473a-914e-ab874b54446a")
-		(property "Reference" "C27"
+		(property "Reference" "C10"
 			(at 67.31 73.6599 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1023,7 +990,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
 			(at 64.4652 78.74 0)
 			(hide yes)
 			(show_name no)
@@ -1045,7 +1012,29 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "10 nF 5% 25 V C0G MLCC, 0402 (DAC filter)"
+			(at 63.5 74.93 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "GRM1555C1E103JE01D"
+			(at 63.5 74.93 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Murata Electronics"
 			(at 63.5 74.93 0)
 			(hide yes)
 			(show_name no)
@@ -1065,7 +1054,7 @@
 		(instances
 			(project "mcu_board"
 				(path "/614cb34c-16bf-4948-a31d-763be58d1530/3a25f38c-5c12-49d9-b81f-24391e7d83ef"
-					(reference "C27")
+					(reference "C10")
 					(unit 1)
 				)
 			)
@@ -1083,7 +1072,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "328056a2-df53-4e63-9bc9-c9f140e1f770")
-		(property "Reference" "#PWR026"
+		(property "Reference" "#PWR040"
 			(at 91.44 66.04 0)
 			(hide yes)
 			(show_name no)
@@ -1143,7 +1132,7 @@
 		(instances
 			(project "mcu_board"
 				(path "/614cb34c-16bf-4948-a31d-763be58d1530/3a25f38c-5c12-49d9-b81f-24391e7d83ef"
-					(reference "#PWR026")
+					(reference "#PWR040")
 					(unit 1)
 				)
 			)
@@ -1161,7 +1150,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "40cfb2a3-34ac-46bd-b3f9-08915e0cf209")
-		(property "Reference" "R4"
+		(property "Reference" "R11"
 			(at 104.14 93.9799 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1183,7 +1172,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
 			(at 99.822 95.25 90)
 			(hide yes)
 			(show_name no)
@@ -1205,7 +1194,29 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "10 kOhm 1% 1/16 W thick film, 0402"
+			(at 101.6 95.25 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0402FR-0710KL"
+			(at 101.6 95.25 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "YAGEO"
 			(at 101.6 95.25 0)
 			(hide yes)
 			(show_name no)
@@ -1225,7 +1236,7 @@
 		(instances
 			(project "mcu_board"
 				(path "/614cb34c-16bf-4948-a31d-763be58d1530/3a25f38c-5c12-49d9-b81f-24391e7d83ef"
-					(reference "R4")
+					(reference "R11")
 					(unit 1)
 				)
 			)
@@ -1243,7 +1254,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "6103ea21-2846-40f6-b7da-1d96615ec059")
-		(property "Reference" "#PWR027"
+		(property "Reference" "#PWR041"
 			(at 91.44 85.09 0)
 			(hide yes)
 			(show_name no)
@@ -1303,7 +1314,7 @@
 		(instances
 			(project "mcu_board"
 				(path "/614cb34c-16bf-4948-a31d-763be58d1530/3a25f38c-5c12-49d9-b81f-24391e7d83ef"
-					(reference "#PWR027")
+					(reference "#PWR041")
 					(unit 1)
 				)
 			)
@@ -1321,7 +1332,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "785c5dcd-8080-46ac-9614-ac2551855208")
-		(property "Reference" "#PWR028"
+		(property "Reference" "#PWR043"
 			(at 101.6 107.95 0)
 			(hide yes)
 			(show_name no)
@@ -1381,14 +1392,14 @@
 		(instances
 			(project "mcu_board"
 				(path "/614cb34c-16bf-4948-a31d-763be58d1530/3a25f38c-5c12-49d9-b81f-24391e7d83ef"
-					(reference "#PWR028")
+					(reference "#PWR043")
 					(unit 1)
 				)
 			)
 		)
 	)
 	(symbol
-		(lib_id "Simulation_SPICE:OPAMP")
+		(lib_id "Amplifier_Operational:OPA197xDBV")
 		(at 93.98 71.12 0)
 		(unit 1)
 		(body_style 1)
@@ -1399,7 +1410,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "a64579a7-1c96-4393-a8ea-0a8359db414a")
-		(property "Reference" "U2"
+		(property "Reference" "U3"
 			(at 101.6 65.9698 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1409,7 +1420,7 @@
 				)
 			)
 		)
-		(property "Value" "${SIM.PARAMS}"
+		(property "Value" "OPA991IDBVR"
 			(at 101.6 67.8749 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1419,7 +1430,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-23-5"
 			(at 93.98 71.12 0)
 			(hide yes)
 			(show_name no)
@@ -1430,7 +1441,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://ngspice.sourceforge.io/docs/ngspice-html-manual/manual.xhtml#sec__SUBCKT_Subcircuits"
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/opa991.pdf"
 			(at 93.98 71.12 0)
 			(hide yes)
 			(show_name no)
@@ -1441,7 +1452,7 @@
 				)
 			)
 		)
-		(property "Description" "Operational amplifier, single"
+		(property "Description" "Single 40 V rail-to-rail in/out op-amp, 4.5 MHz, SOT-23-5"
 			(at 93.98 71.12 0)
 			(hide yes)
 			(show_name no)
@@ -1452,7 +1463,7 @@
 				)
 			)
 		)
-		(property "Sim.Pins" "1=in+ 2=in- 3=vcc 4=vee 5=out"
+		(property "MPN" "OPA991IDBVR"
 			(at 93.98 71.12 0)
 			(hide yes)
 			(show_name no)
@@ -1463,9 +1474,55 @@
 				)
 			)
 		)
-		(property "Sim.Device" "SUBCKT"
+		(property "Manufacturer" "Texas Instruments"
 			(at 93.98 71.12 0)
 			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "4"
+			(uuid "60e2a5b4-5d55-4e7b-831d-63953b9db693")
+		)
+		(pin "5"
+			(uuid "42b5ffec-6da9-4327-88d7-3f2859989829")
+		)
+		(pin "2"
+			(uuid "a661dc0a-4a2f-4254-bae1-5805cceb898b")
+		)
+		(pin "1"
+			(uuid "cfb04a5c-6474-414f-bc7a-b2a0e3b93d19")
+		)
+		(pin "3"
+			(uuid "9ccad4cc-444f-48a9-803a-6a2bf70e9fa4")
+		)
+		(instances
+			(project "mcu_board"
+				(path "/614cb34c-16bf-4948-a31d-763be58d1530/3a25f38c-5c12-49d9-b81f-24391e7d83ef"
+					(reference "U3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 83.82 50.8 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "5be17f85-4a06-4512-930a-6b322cb5afdf")
+		(property "Reference" "C63"
+			(at 87.63 49.5299 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1475,8 +1532,19 @@
 				(justify left)
 			)
 		)
-		(property "Sim.Library" "${KICAD9_SYMBOL_DIR}/Simulation_SPICE.sp"
-			(at 93.98 71.12 0)
+		(property "Value" "100n"
+			(at 87.63 52.0699 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
+			(at 84.7852 54.61 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1486,8 +1554,41 @@
 				)
 			)
 		)
-		(property "Sim.Name" "kicad_builtin_opamp"
-			(at 93.98 71.12 0)
+		(property "Datasheet" ""
+			(at 83.82 50.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "100 nF 50 V X7R MLCC, 0402 (U3 +18V bypass)"
+			(at 83.82 50.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "GRM155R71H104KE14D"
+			(at 83.82 50.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Murata Electronics"
+			(at 83.82 50.8 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1498,24 +1599,171 @@
 			)
 		)
 		(pin "2"
-			(uuid "60e2a5b4-5d55-4e7b-831d-63953b9db693")
-		)
-		(pin "3"
-			(uuid "42b5ffec-6da9-4327-88d7-3f2859989829")
-		)
-		(pin "4"
-			(uuid "a661dc0a-4a2f-4254-bae1-5805cceb898b")
-		)
-		(pin "5"
-			(uuid "cfb04a5c-6474-414f-bc7a-b2a0e3b93d19")
+			(uuid "1aff4645-4901-4107-a02e-8c4f6d66d9a0")
 		)
 		(pin "1"
-			(uuid "9ccad4cc-444f-48a9-803a-6a2bf70e9fa4")
+			(uuid "f98cfb07-f66d-45c5-ab9a-5253d1e57ec9")
 		)
 		(instances
 			(project "mcu_board"
 				(path "/614cb34c-16bf-4948-a31d-763be58d1530/3a25f38c-5c12-49d9-b81f-24391e7d83ef"
-					(reference "U2")
+					(reference "C63")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+15V")
+		(at 83.82 46.99 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "bdb7f0b9-db54-45fd-a6bb-51e3f06d7456")
+		(property "Reference" "#PWR095"
+			(at 83.82 50.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+18V"
+			(at 83.82 41.91 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 83.82 46.99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 83.82 46.99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+15V\""
+			(at 83.82 46.99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "aaaf75e9-07a4-43ef-9b66-841e7e4c4b4b")
+		)
+		(instances
+			(project "mcu_board"
+				(path "/614cb34c-16bf-4948-a31d-763be58d1530/3a25f38c-5c12-49d9-b81f-24391e7d83ef"
+					(reference "#PWR095")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 83.82 54.61 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "44baf37d-faca-4c59-804b-e8dd00b17f5c")
+		(property "Reference" "#PWR096"
+			(at 83.82 60.96 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 83.82 59.69 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 83.82 54.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 83.82 54.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 83.82 54.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "4f20f0cb-9ced-494c-8fa8-6c5f74825860")
+		)
+		(instances
+			(project "mcu_board"
+				(path "/614cb34c-16bf-4948-a31d-763be58d1530/3a25f38c-5c12-49d9-b81f-24391e7d83ef"
+					(reference "#PWR096")
 					(unit 1)
 				)
 			)
@@ -1533,7 +1781,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "dd6b2689-4109-41fe-90ff-c886c9a76b76")
-		(property "Reference" "R13"
+		(property "Reference" "R9"
 			(at 54.61 62.23 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1553,7 +1801,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
 			(at 54.61 70.358 90)
 			(hide yes)
 			(show_name no)
@@ -1575,7 +1823,29 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "4.7 kOhm 1% 1/16 W thick film, 0402"
+			(at 54.61 68.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0402FR-074K7L"
+			(at 54.61 68.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "YAGEO"
 			(at 54.61 68.58 0)
 			(hide yes)
 			(show_name no)
@@ -1595,7 +1865,7 @@
 		(instances
 			(project "mcu_board"
 				(path "/614cb34c-16bf-4948-a31d-763be58d1530/3a25f38c-5c12-49d9-b81f-24391e7d83ef"
-					(reference "R13")
+					(reference "R9")
 					(unit 1)
 				)
 			)
@@ -1613,7 +1883,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "ed5b6572-363e-4678-9007-d1dab6edf5c2")
-		(property "Reference" "R3"
+		(property "Reference" "R10"
 			(at 104.14 78.7399 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1624,7 +1894,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "40k"
+		(property "Value" "40.2k"
 			(at 104.14 81.2799 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1635,7 +1905,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
 			(at 99.822 80.01 90)
 			(hide yes)
 			(show_name no)
@@ -1657,7 +1927,29 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "40.2 kOhm 1% 1/16 W thick film, 0402"
+			(at 101.6 80.01 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0402FR-0740K2L"
+			(at 101.6 80.01 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "YAGEO"
 			(at 101.6 80.01 0)
 			(hide yes)
 			(show_name no)
@@ -1677,7 +1969,7 @@
 		(instances
 			(project "mcu_board"
 				(path "/614cb34c-16bf-4948-a31d-763be58d1530/3a25f38c-5c12-49d9-b81f-24391e7d83ef"
-					(reference "R3")
+					(reference "R10")
 					(unit 1)
 				)
 			)
@@ -1695,7 +1987,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "f60cbf51-09a5-4e34-8e6c-b6bed7a195dd")
-		(property "Reference" "#PWR052"
+		(property "Reference" "#PWR042"
 			(at 63.5 87.63 0)
 			(hide yes)
 			(show_name no)
@@ -1755,7 +2047,7 @@
 		(instances
 			(project "mcu_board"
 				(path "/614cb34c-16bf-4948-a31d-763be58d1530/3a25f38c-5c12-49d9-b81f-24391e7d83ef"
-					(reference "#PWR052")
+					(reference "#PWR042")
 					(unit 1)
 				)
 			)

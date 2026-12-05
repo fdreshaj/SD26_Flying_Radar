@@ -5987,7 +5987,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "00855cf2-12c1-44cc-b815-f9235b40d028")
-		(property "Reference" "J9"
+		(property "Reference" "J13"
 			(at 50.8 87.63 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6029,7 +6029,29 @@
 				)
 			)
 		)
-		(property "Description" "RJ connector, 8P8C (8 positions 8 connected), two LEDs, Shielded"
+		(property "Description" "RJ45 8P8C jack, shielded, right angle, through-hole"
+			(at 50.8 105.41 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RJHSE-5380"
+			(at 50.8 105.41 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Amphenol ICC"
 			(at 50.8 105.41 0)
 			(hide yes)
 			(show_name no)
@@ -6082,7 +6104,7 @@
 		(instances
 			(project "mcu_board"
 				(path "/614cb34c-16bf-4948-a31d-763be58d1530/34abed6d-194b-4aaa-945d-466ec8f16424"
-					(reference "J9")
+					(reference "J13")
 					(unit 1)
 				)
 			)
@@ -6099,7 +6121,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "04e494c5-7b67-4fe3-8d63-b2f87d362ab0")
-		(property "Reference" "#PWR015"
+		(property "Reference" "#PWR033"
 			(at 130.81 161.29 0)
 			(hide yes)
 			(show_name no)
@@ -6159,7 +6181,7 @@
 		(instances
 			(project "mcu_board"
 				(path "/614cb34c-16bf-4948-a31d-763be58d1530/34abed6d-194b-4aaa-945d-466ec8f16424"
-					(reference "#PWR015")
+					(reference "#PWR033")
 					(unit 1)
 				)
 			)
@@ -6177,7 +6199,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "051229c2-16a3-407d-a337-f052b886a368")
-		(property "Reference" "#PWR037"
+		(property "Reference" "#PWR039"
 			(at 44.45 185.42 0)
 			(hide yes)
 			(show_name no)
@@ -6237,7 +6259,7 @@
 		(instances
 			(project "mcu_board"
 				(path "/614cb34c-16bf-4948-a31d-763be58d1530/34abed6d-194b-4aaa-945d-466ec8f16424"
-					(reference "#PWR037")
+					(reference "#PWR039")
 					(unit 1)
 				)
 			)
@@ -6299,7 +6321,29 @@
 				)
 			)
 		)
-		(property "Description" "Generic screw terminal, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"
+		(property "Description" "Screw terminal block, 2 position, 5.08 mm, MKDSN 1,5/2-5,08"
+			(at 76.2 20.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "1729128"
+			(at 76.2 20.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Phoenix Contact"
 			(at 76.2 20.32 0)
 			(hide yes)
 			(show_name no)
@@ -6336,7 +6380,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "0d401200-dd6b-4c72-b19a-b125b09fbd4a")
-		(property "Reference" "#PWR062"
+		(property "Reference" "#PWR029"
 			(at 132.08 132.08 0)
 			(hide yes)
 			(show_name no)
@@ -6396,7 +6440,7 @@
 		(instances
 			(project "mcu_board"
 				(path "/614cb34c-16bf-4948-a31d-763be58d1530/34abed6d-194b-4aaa-945d-466ec8f16424"
-					(reference "#PWR062")
+					(reference "#PWR029")
 					(unit 1)
 				)
 			)
@@ -6413,7 +6457,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "0d823cf6-3d06-41ff-bf02-cceaecc10a47")
-		(property "Reference" "#PWR061"
+		(property "Reference" "#PWR024"
 			(at 132.08 92.71 0)
 			(hide yes)
 			(show_name no)
@@ -6473,7 +6517,7 @@
 		(instances
 			(project "mcu_board"
 				(path "/614cb34c-16bf-4948-a31d-763be58d1530/34abed6d-194b-4aaa-945d-466ec8f16424"
-					(reference "#PWR061")
+					(reference "#PWR024")
 					(unit 1)
 				)
 			)
@@ -6491,7 +6535,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "164d925b-4a95-4e1f-8ceb-6400f5900fc6")
-		(property "Reference" "J7"
+		(property "Reference" "J5"
 			(at 199.39 40.9331 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6513,7 +6557,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Connector_Coaxial:SMA_Amphenol_132134_Vertical"
 			(at 195.58 41.91 0)
 			(hide yes)
 			(show_name no)
@@ -6535,7 +6579,29 @@
 				)
 			)
 		)
-		(property "Description" "coaxial connector (BNC, SMA, SMB, SMC, Cinch/RCA, LEMO, ...)"
+		(property "Description" "SMA jack, female, 50 Ohm, vertical through-hole"
+			(at 195.58 41.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "132134"
+			(at 195.58 41.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Amphenol RF"
 			(at 195.58 41.91 0)
 			(hide yes)
 			(show_name no)
@@ -6555,7 +6621,7 @@
 		(instances
 			(project "mcu_board"
 				(path "/614cb34c-16bf-4948-a31d-763be58d1530/34abed6d-194b-4aaa-945d-466ec8f16424"
-					(reference "J7")
+					(reference "J5")
 					(unit 1)
 				)
 			)
@@ -6573,7 +6639,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "1660a01e-27f7-4be4-bbc5-bacfa2c85de8")
-		(property "Reference" "R7"
+		(property "Reference" "R8"
 			(at 97.79 154.9399 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6595,7 +6661,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
 			(at 93.472 156.21 90)
 			(hide yes)
 			(show_name no)
@@ -6617,7 +6683,29 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "5.1 kOhm 1% 1/16 W thick film, 0402 (USB-C CC pull-down)"
+			(at 95.25 156.21 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0402FR-075K1L"
+			(at 95.25 156.21 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "YAGEO"
 			(at 95.25 156.21 0)
 			(hide yes)
 			(show_name no)
@@ -6637,7 +6725,7 @@
 		(instances
 			(project "mcu_board"
 				(path "/614cb34c-16bf-4948-a31d-763be58d1530/34abed6d-194b-4aaa-945d-466ec8f16424"
-					(reference "R7")
+					(reference "R8")
 					(unit 1)
 				)
 			)
@@ -6654,7 +6742,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "16f9e4d5-4b88-4ef6-a569-4816af026685")
-		(property "Reference" "#PWR053"
+		(property "Reference" "#PWR032"
 			(at 212.09 152.4 0)
 			(hide yes)
 			(show_name no)
@@ -6714,7 +6802,7 @@
 		(instances
 			(project "mcu_board"
 				(path "/614cb34c-16bf-4948-a31d-763be58d1530/34abed6d-194b-4aaa-945d-466ec8f16424"
-					(reference "#PWR053")
+					(reference "#PWR032")
 					(unit 1)
 				)
 			)
@@ -6732,7 +6820,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "1f54f42d-fcdd-40cb-b8b9-9a5f4eab43a8")
-		(property "Reference" "J14"
+		(property "Reference" "J17"
 			(at 44.45 133.35 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6752,7 +6840,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Connector_USB:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal"
 			(at 48.26 156.21 0)
 			(hide yes)
 			(show_name no)
@@ -6774,7 +6862,29 @@
 				)
 			)
 		)
-		(property "Description" "USB 2.0-only 14P Type-C Receptacle connector"
+		(property "Description" "USB Type-C receptacle, USB 2.0, 16-pin, top mount"
+			(at 44.45 156.21 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "USB4105-GF-A"
+			(at 44.45 156.21 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "GCT"
 			(at 44.45 156.21 0)
 			(hide yes)
 			(show_name no)
@@ -6833,7 +6943,7 @@
 		(instances
 			(project "mcu_board"
 				(path "/614cb34c-16bf-4948-a31d-763be58d1530/34abed6d-194b-4aaa-945d-466ec8f16424"
-					(reference "J14")
+					(reference "J17")
 					(unit 1)
 				)
 			)
@@ -6851,7 +6961,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "1f6034e5-0118-4abc-a7d0-e01ac8c80b89")
-		(property "Reference" "#PWR011"
+		(property "Reference" "#PWR012"
 			(at 17.78 24.13 0)
 			(hide yes)
 			(show_name no)
@@ -6911,7 +7021,7 @@
 		(instances
 			(project "mcu_board"
 				(path "/614cb34c-16bf-4948-a31d-763be58d1530/34abed6d-194b-4aaa-945d-466ec8f16424"
-					(reference "#PWR011")
+					(reference "#PWR012")
 					(unit 1)
 				)
 			)
@@ -6928,7 +7038,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "2203ebe5-1b64-4dba-8e2b-687afa0f77ab")
-		(property "Reference" "#PWR024"
+		(property "Reference" "#PWR025"
 			(at 195.58 92.71 0)
 			(hide yes)
 			(show_name no)
@@ -6988,7 +7098,7 @@
 		(instances
 			(project "mcu_board"
 				(path "/614cb34c-16bf-4948-a31d-763be58d1530/34abed6d-194b-4aaa-945d-466ec8f16424"
-					(reference "#PWR024")
+					(reference "#PWR025")
 					(unit 1)
 				)
 			)
@@ -7005,7 +7115,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "29d57cb5-090d-4799-bbfa-ddefa52d16f8")
-		(property "Reference" "#PWR022"
+		(property "Reference" "#PWR021"
 			(at 236.22 77.47 0)
 			(hide yes)
 			(show_name no)
@@ -7065,7 +7175,7 @@
 		(instances
 			(project "mcu_board"
 				(path "/614cb34c-16bf-4948-a31d-763be58d1530/34abed6d-194b-4aaa-945d-466ec8f16424"
-					(reference "#PWR022")
+					(reference "#PWR021")
 					(unit 1)
 				)
 			)
@@ -7082,7 +7192,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "35e361e4-e4ca-400b-8bb4-cf30c4f25f8e")
-		(property "Reference" "#PWR021"
+		(property "Reference" "#PWR020"
 			(at 195.58 77.47 0)
 			(hide yes)
 			(show_name no)
@@ -7142,7 +7252,7 @@
 		(instances
 			(project "mcu_board"
 				(path "/614cb34c-16bf-4948-a31d-763be58d1530/34abed6d-194b-4aaa-945d-466ec8f16424"
-					(reference "#PWR021")
+					(reference "#PWR020")
 					(unit 1)
 				)
 			)
@@ -7237,7 +7347,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "48fd3983-51cc-4e40-a6d5-08ee61aa2d22")
-		(property "Reference" "#PWR039"
+		(property "Reference" "#PWR035"
 			(at 95.25 166.37 0)
 			(hide yes)
 			(show_name no)
@@ -7297,7 +7407,7 @@
 		(instances
 			(project "mcu_board"
 				(path "/614cb34c-16bf-4948-a31d-763be58d1530/34abed6d-194b-4aaa-945d-466ec8f16424"
-					(reference "#PWR039")
+					(reference "#PWR035")
 					(unit 1)
 				)
 			)
@@ -7314,7 +7424,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "504f70e9-1101-4585-9c44-7721f8785267")
-		(property "Reference" "#PWR050"
+		(property "Reference" "#PWR023"
 			(at 118.11 85.09 0)
 			(hide yes)
 			(show_name no)
@@ -7374,7 +7484,7 @@
 		(instances
 			(project "mcu_board"
 				(path "/614cb34c-16bf-4948-a31d-763be58d1530/34abed6d-194b-4aaa-945d-466ec8f16424"
-					(reference "#PWR050")
+					(reference "#PWR023")
 					(unit 1)
 				)
 			)
@@ -7392,7 +7502,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "5528ee69-6a96-48ce-bb3d-1ba6da4ee6ec")
-		(property "Reference" "J4"
+		(property "Reference" "J3"
 			(at 199.39 25.6931 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7414,7 +7524,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Connector_Coaxial:SMA_Amphenol_132134_Vertical"
 			(at 195.58 26.67 0)
 			(hide yes)
 			(show_name no)
@@ -7436,7 +7546,29 @@
 				)
 			)
 		)
-		(property "Description" "coaxial connector (BNC, SMA, SMB, SMC, Cinch/RCA, LEMO, ...)"
+		(property "Description" "SMA jack, female, 50 Ohm, vertical through-hole"
+			(at 195.58 26.67 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "132134"
+			(at 195.58 26.67 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Amphenol RF"
 			(at 195.58 26.67 0)
 			(hide yes)
 			(show_name no)
@@ -7456,7 +7588,7 @@
 		(instances
 			(project "mcu_board"
 				(path "/614cb34c-16bf-4948-a31d-763be58d1530/34abed6d-194b-4aaa-945d-466ec8f16424"
-					(reference "J4")
+					(reference "J3")
 					(unit 1)
 				)
 			)
@@ -7473,7 +7605,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "5801b343-ba1c-479b-8e8c-f8efff2935f5")
-		(property "Reference" "#PWR025"
+		(property "Reference" "#PWR026"
 			(at 236.22 92.71 0)
 			(hide yes)
 			(show_name no)
@@ -7533,14 +7665,14 @@
 		(instances
 			(project "mcu_board"
 				(path "/614cb34c-16bf-4948-a31d-763be58d1530/34abed6d-194b-4aaa-945d-466ec8f16424"
-					(reference "#PWR025")
+					(reference "#PWR026")
 					(unit 1)
 				)
 			)
 		)
 	)
 	(symbol
-		(lib_id "power:+3.3VA")
+		(lib_id "power:+3V3")
 		(at 201.93 135.89 0)
 		(unit 1)
 		(body_style 1)
@@ -7551,7 +7683,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "622e845d-cdc6-432f-bd0d-335af7f507cc")
-		(property "Reference" "#PWR060"
+		(property "Reference" "#PWR030"
 			(at 201.93 139.7 0)
 			(hide yes)
 			(show_name no)
@@ -7562,7 +7694,7 @@
 				)
 			)
 		)
-		(property "Value" "+3.3VA"
+		(property "Value" "+3V3"
 			(at 201.93 130.81 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7594,7 +7726,7 @@
 				)
 			)
 		)
-		(property "Description" "Power symbol creates a global label with name \"+3.3VA\""
+		(property "Description" "Power symbol creates a global label with name \"+3V3\""
 			(at 201.93 135.89 0)
 			(hide yes)
 			(show_name no)
@@ -7611,7 +7743,7 @@
 		(instances
 			(project "mcu_board"
 				(path "/614cb34c-16bf-4948-a31d-763be58d1530/34abed6d-194b-4aaa-945d-466ec8f16424"
-					(reference "#PWR060")
+					(reference "#PWR030")
 					(unit 1)
 				)
 			)
@@ -7629,7 +7761,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "65f0e7c5-aeee-4012-91be-2865a9e77ee9")
-		(property "Reference" "J8"
+		(property "Reference" "J6"
 			(at 240.03 40.9331 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7651,7 +7783,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Connector_Coaxial:SMA_Amphenol_132134_Vertical"
 			(at 236.22 41.91 0)
 			(hide yes)
 			(show_name no)
@@ -7673,7 +7805,29 @@
 				)
 			)
 		)
-		(property "Description" "coaxial connector (BNC, SMA, SMB, SMC, Cinch/RCA, LEMO, ...)"
+		(property "Description" "SMA jack, female, 50 Ohm, vertical through-hole"
+			(at 236.22 41.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "132134"
+			(at 236.22 41.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Amphenol RF"
 			(at 236.22 41.91 0)
 			(hide yes)
 			(show_name no)
@@ -7693,7 +7847,7 @@
 		(instances
 			(project "mcu_board"
 				(path "/614cb34c-16bf-4948-a31d-763be58d1530/34abed6d-194b-4aaa-945d-466ec8f16424"
-					(reference "J8")
+					(reference "J6")
 					(unit 1)
 				)
 			)
@@ -7711,7 +7865,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "6983db03-5575-4b00-8949-4ab226e92435")
-		(property "Reference" "R6"
+		(property "Reference" "R7"
 			(at 86.36 154.9399 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7733,7 +7887,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
 			(at 82.042 156.21 90)
 			(hide yes)
 			(show_name no)
@@ -7755,7 +7909,29 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "5.1 kOhm 1% 1/16 W thick film, 0402 (USB-C CC pull-down)"
+			(at 83.82 156.21 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0402FR-075K1L"
+			(at 83.82 156.21 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "YAGEO"
 			(at 83.82 156.21 0)
 			(hide yes)
 			(show_name no)
@@ -7775,7 +7951,7 @@
 		(instances
 			(project "mcu_board"
 				(path "/614cb34c-16bf-4948-a31d-763be58d1530/34abed6d-194b-4aaa-945d-466ec8f16424"
-					(reference "R6")
+					(reference "R7")
 					(unit 1)
 				)
 			)
@@ -7837,7 +8013,29 @@
 				)
 			)
 		)
-		(property "Description" "Generic screw terminal, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"
+		(property "Description" "Screw terminal block, 2 position, 5.08 mm, MKDSN 1,5/2-5,08"
+			(at 27.94 20.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "1729128"
+			(at 27.94 20.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Phoenix Contact"
 			(at 27.94 20.32 0)
 			(hide yes)
 			(show_name no)
@@ -7874,7 +8072,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "7593fed5-3831-4bdf-bf13-19f2394c84e9")
-		(property "Reference" "#PWR014"
+		(property "Reference" "#PWR015"
 			(at 68.58 29.21 0)
 			(hide yes)
 			(show_name no)
@@ -7934,7 +8132,7 @@
 		(instances
 			(project "mcu_board"
 				(path "/614cb34c-16bf-4948-a31d-763be58d1530/34abed6d-194b-4aaa-945d-466ec8f16424"
-					(reference "#PWR014")
+					(reference "#PWR015")
 					(unit 1)
 				)
 			)
@@ -7952,7 +8150,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "77c0b87e-7bb0-4a3a-847d-de9fc734f4cd")
-		(property "Reference" "J5"
+		(property "Reference" "J4"
 			(at 240.03 25.6931 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7974,7 +8172,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Connector_Coaxial:SMA_Amphenol_132134_Vertical"
 			(at 236.22 26.67 0)
 			(hide yes)
 			(show_name no)
@@ -7996,7 +8194,29 @@
 				)
 			)
 		)
-		(property "Description" "coaxial connector (BNC, SMA, SMB, SMC, Cinch/RCA, LEMO, ...)"
+		(property "Description" "SMA jack, female, 50 Ohm, vertical through-hole"
+			(at 236.22 26.67 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "132134"
+			(at 236.22 26.67 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Amphenol RF"
 			(at 236.22 26.67 0)
 			(hide yes)
 			(show_name no)
@@ -8016,7 +8236,7 @@
 		(instances
 			(project "mcu_board"
 				(path "/614cb34c-16bf-4948-a31d-763be58d1530/34abed6d-194b-4aaa-945d-466ec8f16424"
-					(reference "J5")
+					(reference "J4")
 					(unit 1)
 				)
 			)
@@ -8034,7 +8254,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "7aa2ee44-9f44-405d-bacd-081eab761078")
-		(property "Reference" "J3"
+		(property "Reference" "J16"
 			(at 134.62 148.8831 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8056,7 +8276,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Connector_Coaxial:SMA_Amphenol_132134_Vertical"
 			(at 130.81 149.86 0)
 			(hide yes)
 			(show_name no)
@@ -8078,7 +8298,29 @@
 				)
 			)
 		)
-		(property "Description" "coaxial connector (BNC, SMA, SMB, SMC, Cinch/RCA, LEMO, ...)"
+		(property "Description" "SMA jack, female, 50 Ohm, vertical through-hole"
+			(at 130.81 149.86 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "132134"
+			(at 130.81 149.86 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Amphenol RF"
 			(at 130.81 149.86 0)
 			(hide yes)
 			(show_name no)
@@ -8098,7 +8340,7 @@
 		(instances
 			(project "mcu_board"
 				(path "/614cb34c-16bf-4948-a31d-763be58d1530/34abed6d-194b-4aaa-945d-466ec8f16424"
-					(reference "J3")
+					(reference "J16")
 					(unit 1)
 				)
 			)
@@ -8116,7 +8358,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "7d06113b-ce77-4e50-9b76-66dfb731b342")
-		(property "Reference" "#PWR012"
+		(property "Reference" "#PWR013"
 			(at 66.04 24.13 0)
 			(hide yes)
 			(show_name no)
@@ -8176,7 +8418,7 @@
 		(instances
 			(project "mcu_board"
 				(path "/614cb34c-16bf-4948-a31d-763be58d1530/34abed6d-194b-4aaa-945d-466ec8f16424"
-					(reference "#PWR012")
+					(reference "#PWR013")
 					(unit 1)
 				)
 			)
@@ -8194,7 +8436,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "7e953795-d2ed-4ff1-a5e4-ec0fad646e53")
-		(property "Reference" "J10"
+		(property "Reference" "J9"
 			(at 199.39 65.0631 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8216,7 +8458,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Connector_Coaxial:SMA_Amphenol_132134_Vertical"
 			(at 195.58 66.04 0)
 			(hide yes)
 			(show_name no)
@@ -8238,7 +8480,29 @@
 				)
 			)
 		)
-		(property "Description" "coaxial connector (BNC, SMA, SMB, SMC, Cinch/RCA, LEMO, ...)"
+		(property "Description" "SMA jack, female, 50 Ohm, vertical through-hole"
+			(at 195.58 66.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "132134"
+			(at 195.58 66.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Amphenol RF"
 			(at 195.58 66.04 0)
 			(hide yes)
 			(show_name no)
@@ -8258,7 +8522,7 @@
 		(instances
 			(project "mcu_board"
 				(path "/614cb34c-16bf-4948-a31d-763be58d1530/34abed6d-194b-4aaa-945d-466ec8f16424"
-					(reference "J10")
+					(reference "J9")
 					(unit 1)
 				)
 			)
@@ -8275,7 +8539,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "80ef870d-67e9-4628-9da3-17a65a13a70b")
-		(property "Reference" "#PWR051"
+		(property "Reference" "#PWR028"
 			(at 118.11 124.46 0)
 			(hide yes)
 			(show_name no)
@@ -8335,7 +8599,7 @@
 		(instances
 			(project "mcu_board"
 				(path "/614cb34c-16bf-4948-a31d-763be58d1530/34abed6d-194b-4aaa-945d-466ec8f16424"
-					(reference "#PWR051")
+					(reference "#PWR028")
 					(unit 1)
 				)
 			)
@@ -8353,7 +8617,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "87ebcee7-ff40-4621-8f51-b527e2b0ee5b")
-		(property "Reference" "J6"
+		(property "Reference" "J7"
 			(at 50.8 48.26 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8395,7 +8659,29 @@
 				)
 			)
 		)
-		(property "Description" "RJ connector, 8P8C (8 positions 8 connected), two LEDs, Shielded"
+		(property "Description" "RJ45 8P8C jack, shielded, right angle, through-hole"
+			(at 50.8 66.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RJHSE-5380"
+			(at 50.8 66.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Amphenol ICC"
 			(at 50.8 66.04 0)
 			(hide yes)
 			(show_name no)
@@ -8448,7 +8734,7 @@
 		(instances
 			(project "mcu_board"
 				(path "/614cb34c-16bf-4948-a31d-763be58d1530/34abed6d-194b-4aaa-945d-466ec8f16424"
-					(reference "J6")
+					(reference "J7")
 					(unit 1)
 				)
 			)
@@ -8575,7 +8861,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "92f72bd5-78b9-407c-989a-97c8935e2ff4")
-		(property "Reference" "J12"
+		(property "Reference" "J11"
 			(at 199.39 80.3031 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8597,7 +8883,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Connector_Coaxial:SMA_Amphenol_132134_Vertical"
 			(at 195.58 81.28 0)
 			(hide yes)
 			(show_name no)
@@ -8619,7 +8905,29 @@
 				)
 			)
 		)
-		(property "Description" "coaxial connector (BNC, SMA, SMB, SMC, Cinch/RCA, LEMO, ...)"
+		(property "Description" "SMA jack, female, 50 Ohm, vertical through-hole"
+			(at 195.58 81.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "132134"
+			(at 195.58 81.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Amphenol RF"
 			(at 195.58 81.28 0)
 			(hide yes)
 			(show_name no)
@@ -8639,7 +8947,7 @@
 		(instances
 			(project "mcu_board"
 				(path "/614cb34c-16bf-4948-a31d-763be58d1530/34abed6d-194b-4aaa-945d-466ec8f16424"
-					(reference "J12")
+					(reference "J11")
 					(unit 1)
 				)
 			)
@@ -8657,7 +8965,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "95042e48-7ab6-4a49-afee-e77d6b296228")
-		(property "Reference" "J16"
+		(property "Reference" "J14"
 			(at 104.14 87.63 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8699,7 +9007,29 @@
 				)
 			)
 		)
-		(property "Description" "RJ connector, 8P8C (8 positions 8 connected), two LEDs, Shielded"
+		(property "Description" "RJ45 8P8C jack, shielded, right angle, through-hole"
+			(at 104.14 105.41 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RJHSE-5380"
+			(at 104.14 105.41 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Amphenol ICC"
 			(at 104.14 105.41 0)
 			(hide yes)
 			(show_name no)
@@ -8752,7 +9082,7 @@
 		(instances
 			(project "mcu_board"
 				(path "/614cb34c-16bf-4948-a31d-763be58d1530/34abed6d-194b-4aaa-945d-466ec8f16424"
-					(reference "J16")
+					(reference "J14")
 					(unit 1)
 				)
 			)
@@ -8769,7 +9099,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "9a893c0d-326c-4115-b02b-33d875b4c83e")
-		(property "Reference" "#PWR023"
+		(property "Reference" "#PWR027"
 			(at 64.77 124.46 0)
 			(hide yes)
 			(show_name no)
@@ -8829,7 +9159,7 @@
 		(instances
 			(project "mcu_board"
 				(path "/614cb34c-16bf-4948-a31d-763be58d1530/34abed6d-194b-4aaa-945d-466ec8f16424"
-					(reference "#PWR023")
+					(reference "#PWR027")
 					(unit 1)
 				)
 			)
@@ -8847,7 +9177,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "9e75d165-ddc1-4fd8-a6a7-08ff63392dc9")
-		(property "Reference" "J17"
+		(property "Reference" "J15"
 			(at 187.325 133.35 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8867,7 +9197,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical"
 			(at 186.69 143.51 0)
 			(hide yes)
 			(show_name no)
@@ -8889,7 +9219,29 @@
 				)
 			)
 		)
-		(property "Description" "Generic connector, single row, 01x06, script generated"
+		(property "Description" "1x6 male header, 2.54 mm (SWD)"
+			(at 186.69 143.51 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "PREC006SAAN-RC"
+			(at 186.69 143.51 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Sullins Connector Solutions"
 			(at 186.69 143.51 0)
 			(hide yes)
 			(show_name no)
@@ -8921,7 +9273,7 @@
 		(instances
 			(project "mcu_board"
 				(path "/614cb34c-16bf-4948-a31d-763be58d1530/34abed6d-194b-4aaa-945d-466ec8f16424"
-					(reference "J17")
+					(reference "J15")
 					(unit 1)
 				)
 			)
@@ -8938,7 +9290,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "a6681e8c-4836-4d08-895b-981387873f76")
-		(property "Reference" "#PWR065"
+		(property "Reference" "#PWR036"
 			(at 114.3 168.91 0)
 			(hide yes)
 			(show_name no)
@@ -8998,7 +9350,7 @@
 		(instances
 			(project "mcu_board"
 				(path "/614cb34c-16bf-4948-a31d-763be58d1530/34abed6d-194b-4aaa-945d-466ec8f16424"
-					(reference "#PWR065")
+					(reference "#PWR036")
 					(unit 1)
 				)
 			)
@@ -9093,7 +9445,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "a9dada90-93cc-48ba-b9fc-886dfc0e92cb")
-		(property "Reference" "J15"
+		(property "Reference" "J8"
 			(at 104.14 48.26 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9135,7 +9487,29 @@
 				)
 			)
 		)
-		(property "Description" "RJ connector, 8P8C (8 positions 8 connected), two LEDs, Shielded"
+		(property "Description" "RJ45 8P8C jack, shielded, right angle, through-hole"
+			(at 104.14 66.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RJHSE-5380"
+			(at 104.14 66.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Amphenol ICC"
 			(at 104.14 66.04 0)
 			(hide yes)
 			(show_name no)
@@ -9188,7 +9562,7 @@
 		(instances
 			(project "mcu_board"
 				(path "/614cb34c-16bf-4948-a31d-763be58d1530/34abed6d-194b-4aaa-945d-466ec8f16424"
-					(reference "J15")
+					(reference "J8")
 					(unit 1)
 				)
 			)
@@ -9205,7 +9579,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "ade5e569-d705-4433-ad4e-367feec23b8f")
-		(property "Reference" "#PWR019"
+		(property "Reference" "#PWR018"
 			(at 195.58 53.34 0)
 			(hide yes)
 			(show_name no)
@@ -9265,7 +9639,7 @@
 		(instances
 			(project "mcu_board"
 				(path "/614cb34c-16bf-4948-a31d-763be58d1530/34abed6d-194b-4aaa-945d-466ec8f16424"
-					(reference "#PWR019")
+					(reference "#PWR018")
 					(unit 1)
 				)
 			)
@@ -9282,7 +9656,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "afde3388-6c17-41f7-9acd-64a9115edf4b")
-		(property "Reference" "#PWR013"
+		(property "Reference" "#PWR014"
 			(at 20.32 29.21 0)
 			(hide yes)
 			(show_name no)
@@ -9342,7 +9716,7 @@
 		(instances
 			(project "mcu_board"
 				(path "/614cb34c-16bf-4948-a31d-763be58d1530/34abed6d-194b-4aaa-945d-466ec8f16424"
-					(reference "#PWR013")
+					(reference "#PWR014")
 					(unit 1)
 				)
 			)
@@ -9359,7 +9733,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "b5e6c984-064c-427d-9b8e-16dc3ee1a710")
-		(property "Reference" "#PWR066"
+		(property "Reference" "#PWR037"
 			(at 114.3 184.15 0)
 			(hide yes)
 			(show_name no)
@@ -9419,7 +9793,7 @@
 		(instances
 			(project "mcu_board"
 				(path "/614cb34c-16bf-4948-a31d-763be58d1530/34abed6d-194b-4aaa-945d-466ec8f16424"
-					(reference "#PWR066")
+					(reference "#PWR037")
 					(unit 1)
 				)
 			)
@@ -9437,7 +9811,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "c2b6cdaa-e6b9-4b50-8d57-f610733f3fe5")
-		(property "Reference" "#PWR038"
+		(property "Reference" "#PWR034"
 			(at 83.82 166.37 0)
 			(hide yes)
 			(show_name no)
@@ -9497,7 +9871,7 @@
 		(instances
 			(project "mcu_board"
 				(path "/614cb34c-16bf-4948-a31d-763be58d1530/34abed6d-194b-4aaa-945d-466ec8f16424"
-					(reference "#PWR038")
+					(reference "#PWR034")
 					(unit 1)
 				)
 			)
@@ -9514,7 +9888,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "c2e193f3-242d-46b2-98f7-310284dcb634")
-		(property "Reference" "#PWR064"
+		(property "Reference" "#PWR031"
 			(at 66.04 144.78 0)
 			(hide yes)
 			(show_name no)
@@ -9574,7 +9948,7 @@
 		(instances
 			(project "mcu_board"
 				(path "/614cb34c-16bf-4948-a31d-763be58d1530/34abed6d-194b-4aaa-945d-466ec8f16424"
-					(reference "#PWR064")
+					(reference "#PWR031")
 					(unit 1)
 				)
 			)
@@ -9591,7 +9965,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "c3c76254-435c-45dd-9954-7d9094a80e1b")
-		(property "Reference" "#PWR020"
+		(property "Reference" "#PWR019"
 			(at 236.22 53.34 0)
 			(hide yes)
 			(show_name no)
@@ -9651,7 +10025,7 @@
 		(instances
 			(project "mcu_board"
 				(path "/614cb34c-16bf-4948-a31d-763be58d1530/34abed6d-194b-4aaa-945d-466ec8f16424"
-					(reference "#PWR020")
+					(reference "#PWR019")
 					(unit 1)
 				)
 			)
@@ -9669,7 +10043,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "d70ae2cf-4f75-4b68-a1e1-93a773751927")
-		(property "Reference" "J13"
+		(property "Reference" "J12"
 			(at 240.03 80.3031 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9691,7 +10065,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Connector_Coaxial:SMA_Amphenol_132134_Vertical"
 			(at 236.22 81.28 0)
 			(hide yes)
 			(show_name no)
@@ -9713,7 +10087,29 @@
 				)
 			)
 		)
-		(property "Description" "coaxial connector (BNC, SMA, SMB, SMC, Cinch/RCA, LEMO, ...)"
+		(property "Description" "SMA jack, female, 50 Ohm, vertical through-hole"
+			(at 236.22 81.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "132134"
+			(at 236.22 81.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Amphenol RF"
 			(at 236.22 81.28 0)
 			(hide yes)
 			(show_name no)
@@ -9733,7 +10129,7 @@
 		(instances
 			(project "mcu_board"
 				(path "/614cb34c-16bf-4948-a31d-763be58d1530/34abed6d-194b-4aaa-945d-466ec8f16424"
-					(reference "J13")
+					(reference "J12")
 					(unit 1)
 				)
 			)
@@ -9750,7 +10146,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "dbff620f-b3a1-4ddd-8431-3edea1fe47d9")
-		(property "Reference" "#PWR018"
+		(property "Reference" "#PWR022"
 			(at 64.77 85.09 0)
 			(hide yes)
 			(show_name no)
@@ -9810,7 +10206,7 @@
 		(instances
 			(project "mcu_board"
 				(path "/614cb34c-16bf-4948-a31d-763be58d1530/34abed6d-194b-4aaa-945d-466ec8f16424"
-					(reference "#PWR018")
+					(reference "#PWR022")
 					(unit 1)
 				)
 			)
@@ -9828,7 +10224,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "ea47db5e-dc23-4453-a6ce-b249f32cacff")
-		(property "Reference" "J11"
+		(property "Reference" "J10"
 			(at 240.03 65.0631 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9850,7 +10246,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Connector_Coaxial:SMA_Amphenol_132134_Vertical"
 			(at 236.22 66.04 0)
 			(hide yes)
 			(show_name no)
@@ -9872,7 +10268,29 @@
 				)
 			)
 		)
-		(property "Description" "coaxial connector (BNC, SMA, SMB, SMC, Cinch/RCA, LEMO, ...)"
+		(property "Description" "SMA jack, female, 50 Ohm, vertical through-hole"
+			(at 236.22 66.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "132134"
+			(at 236.22 66.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Amphenol RF"
 			(at 236.22 66.04 0)
 			(hide yes)
 			(show_name no)
@@ -9892,7 +10310,7 @@
 		(instances
 			(project "mcu_board"
 				(path "/614cb34c-16bf-4948-a31d-763be58d1530/34abed6d-194b-4aaa-945d-466ec8f16424"
-					(reference "J11")
+					(reference "J10")
 					(unit 1)
 				)
 			)
@@ -10019,7 +10437,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "fdd590d8-5b45-4b1b-b73d-1cd89a790eb3")
-		(property "Reference" "#PWR036"
+		(property "Reference" "#PWR038"
 			(at 36.83 185.42 0)
 			(hide yes)
 			(show_name no)
@@ -10079,7 +10497,7 @@
 		(instances
 			(project "mcu_board"
 				(path "/614cb34c-16bf-4948-a31d-763be58d1530/34abed6d-194b-4aaa-945d-466ec8f16424"
-					(reference "#PWR036")
+					(reference "#PWR038")
 					(unit 1)
 				)
 			)
@@ -10096,7 +10514,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "ff82a8e4-5fa4-4e8f-a973-3a87d983186e")
-		(property "Reference" "U5"
+		(property "Reference" "U2"
 			(at 114.935 164.465 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10181,7 +10599,7 @@
 		(instances
 			(project "mcu_board"
 				(path "/614cb34c-16bf-4948-a31d-763be58d1530/34abed6d-194b-4aaa-945d-466ec8f16424"
-					(reference "U5")
+					(reference "U2")
 					(unit 1)
 				)
 			)
