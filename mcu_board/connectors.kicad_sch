@@ -3830,6 +3830,18 @@
 		(uuid "31217813-9709-4e61-9320-18ba4555cd73")
 	)
 	(junction
+		(at 210.82 146.05)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "3f55dc97-8695-4e6e-a84f-7bcfdc0c550a")
+	)
+	(junction
+		(at 224.79 143.51)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "423bb0ae-f4eb-46e9-984f-4b1f5822a9b8")
+	)
+	(junction
 		(at 118.11 73.66)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -3932,6 +3944,12 @@
 		(uuid "b8d13914-ddee-4275-8e47-123974e5083e")
 	)
 	(junction
+		(at 201.93 129.54)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "ba68f4aa-7ca7-4119-80aa-5e149b81920a")
+	)
+	(junction
 		(at 118.11 78.74)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -3990,6 +4008,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "fc460f47-6abe-4c20-9d8b-ea75a208a69b")
+	)
+	(junction
+		(at 234.95 140.97)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "fd02c149-eb78-4f1b-9254-a01aa2c902db")
 	)
 	(junction
 		(at 130.81 86.36)
@@ -4144,16 +4168,6 @@
 			(type default)
 		)
 		(uuid "0be419ce-2191-4d61-b693-acc496f0d13a")
-	)
-	(wire
-		(pts
-			(xy 191.77 140.97) (xy 196.85 140.97)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "0e509eee-4fb5-4f6e-ba07-f587a6cf846e")
 	)
 	(wire
 		(pts
@@ -4317,6 +4331,16 @@
 	)
 	(wire
 		(pts
+			(xy 234.95 140.97) (xy 236.22 140.97)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2af0e1cb-e7b2-4ac8-95ca-e1b7a0e64a54")
+	)
+	(wire
+		(pts
 			(xy 64.77 63.5) (xy 64.77 68.58)
 		)
 		(stroke
@@ -4344,6 +4368,16 @@
 			(type default)
 		)
 		(uuid "2c25bb8a-bc88-4215-9311-94f9976b8af8")
+	)
+	(wire
+		(pts
+			(xy 191.77 140.97) (xy 234.95 140.97)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2c4498bb-3678-4e8e-a2a9-457399d72ba7")
 	)
 	(wire
 		(pts
@@ -4397,6 +4431,16 @@
 	)
 	(wire
 		(pts
+			(xy 226.06 143.51) (xy 224.79 143.51)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4213c7bd-926d-42c8-9985-cf3481b866b3")
+	)
+	(wire
+		(pts
 			(xy 60.96 102.87) (xy 64.77 102.87)
 		)
 		(stroke
@@ -4404,16 +4448,6 @@
 			(type default)
 		)
 		(uuid "44e405f0-8489-4edd-8239-292f0775c270")
-	)
-	(wire
-		(pts
-			(xy 191.77 143.51) (xy 212.09 143.51)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "489ff180-6614-4493-bb39-8055a48d31ae")
 	)
 	(wire
 		(pts
@@ -4557,6 +4591,16 @@
 	)
 	(wire
 		(pts
+			(xy 234.95 140.97) (xy 234.95 143.51)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "67594c76-2055-47f3-92c3-4af5ef92712d")
+	)
+	(wire
+		(pts
 			(xy 114.3 100.33) (xy 133.35 100.33)
 		)
 		(stroke
@@ -4577,7 +4621,7 @@
 	)
 	(wire
 		(pts
-			(xy 201.93 135.89) (xy 201.93 138.43)
+			(xy 201.93 128.27) (xy 201.93 129.54)
 		)
 		(stroke
 			(width 0)
@@ -4587,7 +4631,7 @@
 	)
 	(wire
 		(pts
-			(xy 191.77 146.05) (xy 196.85 146.05)
+			(xy 191.77 146.05) (xy 210.82 146.05)
 		)
 		(stroke
 			(width 0)
@@ -4647,6 +4691,16 @@
 	)
 	(wire
 		(pts
+			(xy 210.82 130.81) (xy 210.82 129.54)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "88532d7f-8ede-48a0-b134-2d1f56b9f7cb")
+	)
+	(wire
+		(pts
 			(xy 62.23 153.67) (xy 68.58 153.67)
 		)
 		(stroke
@@ -4654,6 +4708,16 @@
 			(type default)
 		)
 		(uuid "887e9d28-55ff-48d4-b47c-a46d89191fa9")
+	)
+	(wire
+		(pts
+			(xy 210.82 146.05) (xy 213.36 146.05)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "88960ab1-31a5-4eeb-8095-0a6a08d6b8c2")
 	)
 	(wire
 		(pts
@@ -4784,6 +4848,16 @@
 			(type default)
 		)
 		(uuid "a93410f5-e068-4d3e-93c2-c0511a5f59e3")
+	)
+	(wire
+		(pts
+			(xy 210.82 129.54) (xy 201.93 129.54)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "aad875da-e012-46e0-9b9b-315435e927eb")
 	)
 	(wire
 		(pts
@@ -4937,6 +5011,16 @@
 	)
 	(wire
 		(pts
+			(xy 191.77 143.51) (xy 224.79 143.51)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c1dfee5c-ed0a-4206-a5d4-7ccc7994ba8e")
+	)
+	(wire
+		(pts
 			(xy 114.3 71.12) (xy 128.27 71.12)
 		)
 		(stroke
@@ -4974,6 +5058,16 @@
 			(type default)
 		)
 		(uuid "c85c2444-e0e8-49a3-8117-63a773b93c50")
+	)
+	(wire
+		(pts
+			(xy 201.93 129.54) (xy 201.93 138.43)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ca6fbcde-a24a-48f3-9d09-0af28d1b8522")
 	)
 	(wire
 		(pts
@@ -5047,6 +5141,16 @@
 	)
 	(wire
 		(pts
+			(xy 234.95 143.51) (xy 233.68 143.51)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "daa1b6da-cf5c-4756-a541-0caa12eebb5f")
+	)
+	(wire
+		(pts
 			(xy 20.32 22.86) (xy 22.86 22.86)
 		)
 		(stroke
@@ -5057,6 +5161,16 @@
 	)
 	(wire
 		(pts
+			(xy 224.79 143.51) (xy 224.79 153.67)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "de7ebe24-2612-4256-a849-7d703cf24a98")
+	)
+	(wire
+		(pts
 			(xy 114.3 102.87) (xy 118.11 102.87)
 		)
 		(stroke
@@ -5064,16 +5178,6 @@
 			(type default)
 		)
 		(uuid "ded605bf-416f-4fc0-98c2-8b872109df0f")
-	)
-	(wire
-		(pts
-			(xy 212.09 143.51) (xy 212.09 146.05)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "dfa36295-725e-4710-868b-59b3d9633c55")
 	)
 	(wire
 		(pts
@@ -5187,6 +5291,16 @@
 	)
 	(wire
 		(pts
+			(xy 210.82 138.43) (xy 210.82 146.05)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f7bfb1c5-0e79-4b66-b570-d213627eee3b")
+	)
+	(wire
+		(pts
 			(xy 119.38 170.18) (xy 124.46 170.18)
 		)
 		(stroke
@@ -5281,7 +5395,7 @@
 	)
 	(global_label "SWDIO"
 		(shape bidirectional)
-		(at 196.85 146.05 0)
+		(at 213.36 146.05 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -5291,7 +5405,7 @@
 		)
 		(uuid "378d84fd-aeaa-45dd-87d0-718124cc62f1")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 206.8127 146.05 0)
+			(at 223.3227 146.05 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5377,7 +5491,7 @@
 	)
 	(global_label "SWCLK"
 		(shape input)
-		(at 196.85 140.97 0)
+		(at 236.22 140.97 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -5387,7 +5501,7 @@
 		)
 		(uuid "5d5712e9-c5e1-40c6-8cde-beb1d3d4fc04")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 206.0642 140.97 0)
+			(at 245.4342 140.97 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6639,7 +6753,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "1660a01e-27f7-4be4-bbc5-bacfa2c85de8")
-		(property "Reference" "R8"
+		(property "Reference" "R10"
 			(at 97.79 154.9399 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6661,7 +6775,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder"
 			(at 93.472 156.21 90)
 			(hide yes)
 			(show_name no)
@@ -6725,7 +6839,7 @@
 		(instances
 			(project "mcu_board"
 				(path "/614cb34c-16bf-4948-a31d-763be58d1530/34abed6d-194b-4aaa-945d-466ec8f16424"
-					(reference "R8")
+					(reference "R10")
 					(unit 1)
 				)
 			)
@@ -6733,7 +6847,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 212.09 146.05 0)
+		(at 224.79 153.67 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -6743,7 +6857,7 @@
 		(dnp no)
 		(uuid "16f9e4d5-4b88-4ef6-a569-4816af026685")
 		(property "Reference" "#PWR032"
-			(at 212.09 152.4 0)
+			(at 224.79 160.02 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6754,7 +6868,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 212.09 150.114 0)
+			(at 224.79 157.734 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6764,7 +6878,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 212.09 146.05 0)
+			(at 224.79 153.67 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6775,7 +6889,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 212.09 146.05 0)
+			(at 224.79 153.67 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6786,7 +6900,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 212.09 146.05 0)
+			(at 224.79 153.67 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7491,6 +7605,109 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:R")
+		(at 210.82 134.62 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "52223699-245a-477b-a4c5-0cefa9c3c054")
+		(property "Reference" "R7"
+			(at 208.28 133.3499 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "100k"
+			(at 208.28 135.8899 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder"
+			(at 209.042 134.62 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 210.82 134.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "100 kOhm 1% 1/16 W thick film, 0402"
+			(at 210.82 134.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0402FR-07100KL"
+			(at 210.82 134.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "YAGEO"
+			(at 210.82 134.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "5c9efc08-156b-4535-bc9f-e4ada983bc6b")
+		)
+		(pin "1"
+			(uuid "058a6821-7d7a-47cb-805b-004f5f79fcb0")
+		)
+		(instances
+			(project "mcu_board"
+				(path "/614cb34c-16bf-4948-a31d-763be58d1530/34abed6d-194b-4aaa-945d-466ec8f16424"
+					(reference "R7")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Connector:Conn_Coaxial")
 		(at 195.58 26.67 0)
 		(unit 1)
@@ -7673,7 +7890,7 @@
 	)
 	(symbol
 		(lib_id "power:+3V3")
-		(at 201.93 135.89 0)
+		(at 201.93 128.27 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -7684,7 +7901,7 @@
 		(fields_autoplaced yes)
 		(uuid "622e845d-cdc6-432f-bd0d-335af7f507cc")
 		(property "Reference" "#PWR030"
-			(at 201.93 139.7 0)
+			(at 201.93 132.08 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7695,7 +7912,7 @@
 			)
 		)
 		(property "Value" "+3V3"
-			(at 201.93 130.81 0)
+			(at 201.93 123.19 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7705,7 +7922,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 201.93 135.89 0)
+			(at 201.93 128.27 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7716,7 +7933,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 201.93 135.89 0)
+			(at 201.93 128.27 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7727,7 +7944,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+3V3\""
-			(at 201.93 135.89 0)
+			(at 201.93 128.27 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7865,7 +8082,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "6983db03-5575-4b00-8949-4ab226e92435")
-		(property "Reference" "R7"
+		(property "Reference" "R9"
 			(at 86.36 154.9399 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7887,7 +8104,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder"
 			(at 82.042 156.21 90)
 			(hide yes)
 			(show_name no)
@@ -7951,7 +8168,7 @@
 		(instances
 			(project "mcu_board"
 				(path "/614cb34c-16bf-4948-a31d-763be58d1530/34abed6d-194b-4aaa-945d-466ec8f16424"
-					(reference "R7")
+					(reference "R9")
 					(unit 1)
 				)
 			)
@@ -8808,6 +9025,28 @@
 		)
 		(property "DNP" "DNP"
 			(at 140.462 122.936 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "742C083104JP"
+			(at 130.81 119.38 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "CTS Resistor Products"
+			(at 130.81 119.38 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9723,6 +9962,110 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:R")
+		(at 229.87 143.51 270)
+		(mirror x)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "b0825a0b-e60a-43e7-932b-f851b8f267d5")
+		(property "Reference" "R8"
+			(at 231.1401 146.05 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "10k"
+			(at 228.6001 146.05 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder"
+			(at 229.87 145.288 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 229.87 143.51 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "10 kOhm 1% 1/16 W thick film, 0402"
+			(at 229.87 143.51 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0402FR-0710KL"
+			(at 229.87 143.51 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "YAGEO"
+			(at 229.87 143.51 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "6c8e5987-c8ba-4866-a88d-b471ea6d537b")
+		)
+		(pin "1"
+			(uuid "ca2181cc-c4d1-4cd3-9112-3f5f892fa581")
+		)
+		(instances
+			(project "mcu_board"
+				(path "/614cb34c-16bf-4948-a31d-763be58d1530/34abed6d-194b-4aaa-945d-466ec8f16424"
+					(reference "R8")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:GND")
 		(at 114.3 177.8 0)
 		(unit 1)
@@ -10384,6 +10727,28 @@
 		)
 		(property "DNP" "DNP"
 			(at 140.462 83.82 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "742C083104JP"
+			(at 130.81 80.01 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "CTS Resistor Products"
+			(at 130.81 80.01 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
