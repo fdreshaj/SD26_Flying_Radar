@@ -6629,7 +6629,7 @@
 			)
 		)
 	)
-	(global_label "DM"
+	(global_label "USB_D-"
 		(shape bidirectional)
 		(at 71.12 153.67 0)
 		(fields_autoplaced yes)
@@ -6893,7 +6893,7 @@
 			)
 		)
 	)
-	(global_label "DP"
+	(global_label "USB_D+"
 		(shape bidirectional)
 		(at 71.12 161.29 0)
 		(fields_autoplaced yes)
@@ -7800,7 +7800,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder"
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
 			(at 93.472 156.21 90)
 			(hide yes)
 			(show_name no)
@@ -7980,7 +7980,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder"
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
 			(at 213.36 127 0)
 			(hide yes)
 			(show_name no)
@@ -8868,7 +8868,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder"
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
 			(at 210.312 146.05 90)
 			(hide yes)
 			(show_name no)
@@ -9335,7 +9335,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder"
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
 			(at 82.042 156.21 90)
 			(hide yes)
 			(show_name no)
@@ -11735,7 +11735,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder"
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
 			(at 231.14 156.718 90)
 			(hide yes)
 			(show_name no)
@@ -11915,7 +11915,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder"
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
 			(at 220.98 124.46 0)
 			(hide yes)
 			(show_name no)
@@ -12250,7 +12250,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder"
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
 			(at 210.82 101.6 0)
 			(hide yes)
 			(show_name no)

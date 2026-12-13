@@ -1,0 +1,61 @@
+(version 1)
+
+# ---------------------------------------------------------------
+# IF / ADC analog isolation rules (same-layer copper clearance)
+# Classes: IF50 = IF1..4 +/- (before filters)
+#          ADCDIFF = ADC_IF1..4 +/- (after filters, into the ADC)
+#          filter op-amp input nodes Net-(Ux-+)/Net-(Ux--)
+# Exception: anything touching U1's courtyard or the U1_PIN_ESCAPE rule area
+# (U1 pads + 1.6 mm, covers pin escapes and their first vias) is exempt,
+# so SPI/digital lines can enter U1 pins next to the ADC pins.
+# Later rules override earlier ones for the same pair of items.
+# ---------------------------------------------------------------
+
+# --- general digital nets
+(rule "IF_vs_digital"
+   (condition "(A.hasNetclass('IF50') || A.NetName == 'Net-(U?-+)' || A.NetName == 'Net-(U?--)') && (B.NetName == 'SPI*' || B.NetName == 'SWDIO' || B.NetName == 'NRST' || B.NetName == '/BOOT0' || B.NetName == 'MADV_*' || B.NetName == 'MRST_*' || B.NetName == 'RxADV' || B.NetName == 'RxRST' || B.NetName == 'TxADV' || B.NetName == 'TxRST' || B.NetName == 'Net-(U1-P*)' || B.NetName == 'Net-(J2-CC*)' || B.NetName == 'Net-(SW2-*)') && !A.intersectsCourtyard('U1') && !B.intersectsCourtyard('U1') && !A.intersectsArea('U1_PIN_ESCAPE') && !B.intersectsArea('U1_PIN_ESCAPE')")
+   (constraint clearance (min 0.4mm)))
+
+(rule "ADC_vs_digital"
+   (condition "A.hasNetclass('ADCDIFF') && (B.NetName == 'SPI*' || B.NetName == 'SWDIO' || B.NetName == 'NRST' || B.NetName == '/BOOT0' || B.NetName == 'MADV_*' || B.NetName == 'MRST_*' || B.NetName == 'RxADV' || B.NetName == 'RxRST' || B.NetName == 'TxADV' || B.NetName == 'TxRST' || B.NetName == 'Net-(U1-P*)' || B.NetName == 'Net-(J2-CC*)' || B.NetName == 'Net-(SW2-*)') && !A.intersectsCourtyard('U1') && !B.intersectsCourtyard('U1') && !A.intersectsArea('U1_PIN_ESCAPE') && !B.intersectsArea('U1_PIN_ESCAPE')")
+   (constraint clearance (min 0.5mm)))
+
+# --- fast clocks / USB (incl. MCU side of SCK series resistors: PB13=SPI2_SCK via R21, PB3=SPI1_SCK via R18, PC10=SPI3_SCK via R2)
+(rule "IF_vs_clocks"
+   (condition "(A.hasNetclass('IF50') || A.NetName == 'Net-(U?-+)' || A.NetName == 'Net-(U?--)') && (B.NetName == '*SCK*' || B.NetName == 'SWCLK' || B.NetName == 'USB_D*' || B.NetName == 'Net-(U1-PB13)' || B.NetName == 'Net-(U1-PB3)' || B.NetName == 'Net-(U1-PC10)') && !A.intersectsCourtyard('U1') && !B.intersectsCourtyard('U1') && !A.intersectsArea('U1_PIN_ESCAPE') && !B.intersectsArea('U1_PIN_ESCAPE')")
+   (constraint clearance (min 0.75mm)))
+
+(rule "ADC_vs_clocks"
+   (condition "A.hasNetclass('ADCDIFF') && (B.NetName == '*SCK*' || B.NetName == 'SWCLK' || B.NetName == 'USB_D*' || B.NetName == 'Net-(U1-PB13)' || B.NetName == 'Net-(U1-PB3)' || B.NetName == 'Net-(U1-PC10)') && !A.intersectsCourtyard('U1') && !B.intersectsCourtyard('U1') && !A.intersectsArea('U1_PIN_ESCAPE') && !B.intersectsArea('U1_PIN_ESCAPE')")
+   (constraint clearance (min 1.0mm)))
+
+# --- switching regulator switch nodes
+(rule "IF_vs_switch_nodes"
+   (condition "(A.hasNetclass('IF50') || A.NetName == 'Net-(U?-+)' || A.NetName == 'Net-(U?--)') && (B.NetName == 'Net-(PS1-SW)' || B.NetName == 'Net-(U5-SW)') && !A.intersectsCourtyard('U1') && !B.intersectsCourtyard('U1') && !A.intersectsArea('U1_PIN_ESCAPE') && !B.intersectsArea('U1_PIN_ESCAPE')")
+   (constraint clearance (min 1.5mm)))
+
+(rule "ADC_vs_switch_nodes"
+   (condition "A.hasNetclass('ADCDIFF') && (B.NetName == 'Net-(PS1-SW)' || B.NetName == 'Net-(U5-SW)') && !A.intersectsCourtyard('U1') && !B.intersectsCourtyard('U1') && !A.intersectsArea('U1_PIN_ESCAPE') && !B.intersectsArea('U1_PIN_ESCAPE')")
+   (constraint clearance (min 2.0mm)))
+
+# ---------------------------------------------------------------
+# JLCPCB 4-layer fab limits (rigid FR-4, 1 oz) not already covered by
+# Board Setup > Constraints (those are already stricter for track width,
+# clearance, via size, via hole spacing and copper-to-edge).
+# ---------------------------------------------------------------
+(rule "JLC_PTH_annular"
+   (condition "A.Type == 'Pad'")
+   (constraint annular_width (min 0.15mm)))
+
+(rule "JLC_pad_hole_to_hole"
+   (condition "A.Type == 'Pad' && B.Type == 'Pad'")
+   (constraint hole_to_hole (min 0.45mm)))
+
+(rule "JLC_PTH_hole_to_copper"
+   (condition "A.Type == 'Pad' || B.Type == 'Pad'")
+   (constraint hole_clearance (min 0.28mm)))
+
+(rule "JLC_silk_text"
+   (condition "A.Layer == 'F.Silkscreen' || A.Layer == 'B.Silkscreen'")
+   (constraint text_height (min 1.0mm))
+   (constraint text_thickness (min 0.15mm)))
